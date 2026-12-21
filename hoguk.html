@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호국실록, 김종연 포트폴리오</title>
+<meta name="description" content="네 명이 현장을 걸으며 단서를 나눠 푸는 GPS 역사 체험 웹 게임 호국실록. 군학연계 프로젝트에서 맡은 백엔드와 해결한 문제를 정리했습니다.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=30">
+</head>
+<body class="hoguk">
+<div class="lead">
+  <header class="top">
+    <a href="index.html">Kim JongYoun</a>
+    <nav aria-label="사이트"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  </header>
+  <h1 class="t-hoguk">호국실록</h1>
+  <div class="lead-text">
+    <p>장병 정신전력 교육을 직접 참여하는 체험으로 바꿔 보자는 상무대의 제안에서 출발했습니다. 네 명이 각자 휴대폰을 들고 현장을 걸으며 보직별 단서를 풀고, 얻은 숫자를 말로 나눠야 자물쇠가 열립니다.</p>
+    <dl>
+      <div><dt>과정</dt><dd>군학연계 프로젝트, 2026년 9월부터 11월까지</dd></div>
+      <div><dt>팀</dt><dd>전남대 4명, 상무대 근무지원단과 협업</dd></div>
+      <div><dt>역할</dt><dd>백엔드, GPS, 통합</dd></div>
+      <div><dt>기술</dt><dd>Next.js, TypeScript, Supabase, PostgreSQL</dd></div>
+      <div><dt>코드</dt><dd><a href="https://github.com/KIMDONGWOOK-KR1/army">GitHub 저장소</a></dd></div>
+    </dl>
+  </div>
+</div>
+
+<main>
+<figure class="film">
+  <video src="assets/media/hoguk-demo.mp4" poster="assets/media/hoguk-demo.jpg" width="2560" height="1440" autoplay muted playsinline controls preload="auto"></video>
+  <figcaption>팀 시연 영상 일부이며 소리는 없습니다. 화면 디자인과 프론트엔드는 팀원 이환희가 맡았습니다.</figcaption>
+</figure>
+
+<section class="course">
+  <h2>보직마다 푸는 방법이 다릅니다</h2>
+  <ul class="roles">
+    <li><img src="assets/media/role-1.jpg" width="1440" height="810" alt="카메라로 조형물을 비추는 정찰원 화면" loading="lazy"><b>정찰원</b></li>
+    <li><img src="assets/media/role-2.jpg" width="1440" height="810" alt="주파수를 맞추는 통신원 화면" loading="lazy"><b>통신원</b></li>
+    <li><img src="assets/media/role-3.jpg" width="1440" height="810" alt="암호 원판을 돌리는 암호해독관 화면" loading="lazy"><b>암호해독관</b></li>
+    <li><img src="assets/media/role-4.jpg" width="1440" height="810" alt="정문 퀴즈를 푸는 지휘관 화면" loading="lazy"><b>지휘관</b></li>
+  </ul>
+</section>
+
+<section class="course">
+  <h2>정문에서 봉지까지 약 920m를 걷습니다</h2>
+  <img src="assets/media/course-map.jpg" width="1400" height="815" alt="전남대 정문에서 용봉관과 추모의 벽을 지나 봉지로 이어지는 코스 지도" loading="lazy">
+  <ol class="spots">
+    <li><img src="assets/media/spot-1.jpg" width="480" height="480" alt="" loading="lazy"><b>정문</b><span>보직마다 다른 도구로 단서를 찾습니다.</span></li>
+    <li><img src="assets/media/spot-2.jpg" width="480" height="480" alt="" loading="lazy"><b>용봉관</b><span>흩어진 자료를 맞춰 기록을 채웁니다.</span></li>
+    <li><img src="assets/media/spot-3.jpg" width="480" height="480" alt="" loading="lazy"><b>추모의 벽</b><span>점수 없이 국화 한 송이를 놓습니다.</span></li>
+    <li><img src="assets/media/spot-4.jpg" width="480" height="480" alt="" loading="lazy"><b>봉지</b><span>회고를 종이배에 담아 띄웁니다.</span></li>
+  </ol>
+  <p class="note">지도 © OpenStreetMap contributors. 장소 그림은 게임 화면입니다.</p>
+</section>
+
+<section class="row">
+  <h2>맡은 일</h2>
+  <dl class="jobs">
+    <div><dt>게임 서버</dt><dd>팀장이 만든 초기 데모를 이어받아 코스 데이터 구조와 진행 엔진을 새로 만들었습니다. 네 명이 동시에 요청을 보내도 게임 상태와 기록이 어긋나지 않도록 한 트랜잭션으로 묶어 저장합니다.</dd></div>
+    <div><dt>GPS 도착 판정</dt><dd>지정 좌표 10m 안에 네 명이 모두 도착해야 다음 미션이 열리도록 연결하고 현장 시험용 코스를 만들었습니다.</dd></div>
+    <div><dt>콘텐츠 연결</dt><dd>용봉관 자료 조사, 추모의 벽 헌화, 봉지 회고와 결과 화면에 필요한 서버 흐름을 구현했습니다.</dd></div>
+    <div><dt>통합과 문서</dt><dd>프론트엔드 화면을 서버 흐름에 합치고 API 계약과 인수인계 문서, 배포 절차를 정리했습니다.</dd></div>
+  </dl>
+</section>
+
+<section class="row">
+  <h2>남의 폰을 봐도 답은 나오지 않습니다</h2>
+  <div>
+    <p>숫자를 말로 나누는 것이 이 게임의 규칙이라서 서버가 다른 사람의 단서까지 보내면 게임이 무너집니다. 그래서 서버는 요청한 사람의 보직을 확인한 뒤 그 사람이 봐도 되는 정보만 골라 보냅니다.</p>
+    <table>
+      <caption>서버가 폰으로 보내는 정보</caption>
+      <thead><tr><th scope="col">정보</th><th scope="col">본인</th><th scope="col">다른 팀원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">내 단서와 숫자</th><td class="yes">보냄</td><td class="no">보내지 않음</td></tr>
+        <tr><th scope="row">숫자를 보고했는지</th><td class="yes">보냄</td><td class="yes">보냄</td></tr>
+        <tr><th scope="row">자물쇠 상태, 점수, 단계</th><td class="yes">보냄</td><td class="yes">보냄</td></tr>
+        <tr><th scope="row">자물쇠 정답</th><td class="no">보내지 않음</td><td class="no">보내지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cases">
+  <h2>해결한 문제</h2>
+
+  <article class="case">
+    <h3>화면과 서버를 동시에 만들어야 했습니다</h3>
+    <div>
+      <p>전에는 기능을 다 만든 뒤에 화면을 붙였는데 이번에는 프론트엔드 담당과 같은 시기에 개발해야 했습니다. 요청과 응답 형식을 API 계약 문서로 먼저 정하고, 보직 네 개의 진행 상황별 예시 응답 12개를 만들어 서버가 완성되기 전에도 화면을 개발할 수 있게 했습니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>걷는 동안 GPS 위치가 튀었습니다</h3>
+    <div>
+      <p>위치를 세 번 재어 평균을 내고, 오차가 40m를 넘는 값은 버리고, 반경 안에 5초를 머물러야 도착으로 보는 판정은 팀장이 먼저 만들어 두었습니다. 저는 여기에 오래된 위치나 5초 넘게 끊긴 신호가 들어오면 처음부터 다시 재는 처리를 더했습니다.</p>
+      <p>좌표가 확정되지 않은 장소는 도착할 수 없게 막아서 잘못 열리는 일도 없앴습니다. 이후 실제 폰 4대로 코스를 완주했습니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>요청이 몰리면 게임이 막혔습니다</h3>
+    <div>
+      <p>개발용 화면에서 여러 명의 요청이 몰려 제한에 걸리면 진행이 막혔습니다. 서버가 알려 준 대기 시간까지 요청을 쉬었다가 이어서 진행하도록 고치고, 자물쇠 오답 대기처럼 게임이 일부러 거는 제한과는 구분해서 처리했습니다.</p>
+    </div>
+  </article>
+</section>
+
+<section class="result">
+  <h2>결과</h2>
+  <div>
+    <ul>
+      <li>2026년 후반기 군학연계 프로그램 프로젝트 성과발표회 대상 (11월 14일, 전남대학교 소프트웨어중심대학사업단)</li>
+      <li>실제 폰 4대로 현장 코스 완주</li>
+      <li>스마트미디어학회 추계학술대회 논문 채택, 제1저자<br>「호국실록: 역할별 정보 분할 협동 미션을 적용한 GPS 기반 보훈·역사 현장 교육 웹 서비스」</li>
+    </ul>
+    <p class="learn">프론트엔드와 백엔드를 동시에 개발하면서 서로의 진행 상황을 맞춰 가는 방법을 배웠습니다. 서로의 코드를 고쳐야 할 때 어떻게 먼저 이야기하면 좋을지는 아직 더 배워야 할 부분으로 남았습니다.</p>
+  </div>
+</section>
+</main>
+
+<a class="next thu" href="thu.html"><span>다음 프로젝트<b>THU 캡스톤</b></span><span>책을 읽고 질문에 답하는 시스템</span></a>
+</body>
+</html>
