@@ -42,7 +42,7 @@
   });
   // 폴더 바깥의 빈 곳을 눌러도 닫힌다.
   document.querySelector("#work").addEventListener("click", (e) => { if (!e.target.closest(".gf-root, .panel")) setOpen(null); });
-  setOpen(folders[0]);
+  setOpen(null);   // 처음에는 모든 폴더를 닫아 둔다.
 
   /* ---------- 증명서 이미지의 빛 ---------- */
   // 마우스 위치를 이미지마다 그 이미지 기준 좌표로 넘긴다. 빛을 그리는 일은 CSS가 한다.
