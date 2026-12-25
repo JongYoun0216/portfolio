@@ -6,6 +6,7 @@
 - `pimm.html` WE-Meet 프로젝트
 - `hoguk.html` 군학연계 프로젝트
 - `thu.html` AICOSS-THU 캡스톤
+- `courses.html` 학기별 전공 수강 과목 (성적은 넣지 않습니다)
 - `assets/hero.js` 메인 첫 화면. 이름(`index.html`의 `#draw` 글자)의 윤곽선이 그려지고 다 그려지면 다시 그립니다. 이름이나 글자 크기를 바꾸면 선 길이는 자동으로 다시 잽니다.
 - `assets/folders.js` 메인의 유리 폴더. 폴더 안의 서류와 아래 목록은 `index.html`에 있습니다.
 - `assets/barcode.js` PIMM 페이지의 구겨지는 바코드. TPS로 편 뒤 픽셀을 읽어 확인합니다.

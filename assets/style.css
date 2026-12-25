@@ -15,6 +15,7 @@
 .pimm  { --main: #dd6a2f; --on-main: #15171a; }
 .hoguk { --main: #24503f; --on-main: #fff6da; }
 .thu   { --main: #16357f; --on-main: #fff; }
+.courses { --main: #1c3fd1; --on-main: #fff; }
 
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; min-width: 0; }
@@ -33,18 +34,22 @@ img, video { display: block; max-width: 100%; height: auto; }
 .button { font: 500 16px/1 var(--text); color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 0; padding: 0 20px; min-height: 46px; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; transition: background 0.15s, color 0.15s; }
 .button:hover { background: var(--ink); color: #fff; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gutter); }
-.top a { text-decoration: none; font-weight: 500; padding: 10px 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 16px; padding: 10px var(--gutter); }
+.top a { text-decoration: none; font-weight: 500; padding: 10px 0; white-space: nowrap; }
 .top a:hover { text-decoration: underline; }
-.top nav { display: flex; gap: clamp(18px, 3vw, 36px); }
+.top nav { display: flex; gap: clamp(14px, 3vw, 36px); }
+.top nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
 .top > a { font-weight: 700; }
 
 /* ---------- 메인 첫 화면 ---------- */
 /* 흰 바탕 가운데에 이름이 선으로 그려진다. 선을 그리는 일은 hero.js가 한다. */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; background: #fff; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; background: #fff; overflow-x: clip; }
 .hero-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1152px; margin: 0 auto; padding: 32px clamp(20px, 3vw, 40px) 104px; text-align: center; }
 .eyebrow { margin-bottom: clamp(18px, 2.4vw, 32px); font-size: clamp(12px, 1vw, 14px); font-weight: 500; line-height: 1.6; letter-spacing: 0.35em; text-transform: uppercase; color: var(--soft); animation: hero-rise .7s cubic-bezier(.22, 1, .36, 1) both; }
-.draw { width: 100%; animation: hero-bloom .9s .12s cubic-bezier(.22, 1, .36, 1) both; }
+/* 전남대 교표를 이름 앞부분(KIM) 뒤에 크게, 옅게 겹쳐 둔다. 오른쪽 끝을 KIM 뒤에 맞추고 왼쪽 빈자리를 채우도록 키운다. */
+.draw { position: relative; width: 100%; max-width: 980px; animation: hero-bloom .9s .12s cubic-bezier(.22, 1, .36, 1) both; }
+.emblem { position: absolute; right: 77%; top: 50%; z-index: 0; width: min(42vw, 580px); height: auto; opacity: .18; transform: translateY(-50%); pointer-events: none; animation: hero-emblem 1.2s .3s cubic-bezier(.22, 1, .36, 1) both; }
+.draw svg { position: relative; z-index: 1; }
 .draw svg { display: block; width: 100%; height: auto; visibility: hidden; }
 .draw svg[data-ready] { visibility: visible; }
 .tagline { margin-top: clamp(12px, 1.8vw, 24px); max-width: 30em; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; color: var(--soft); animation: hero-rise .75s .55s cubic-bezier(.22, 1, .36, 1) both; }
@@ -55,6 +60,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes hero-bloom { from { opacity: 0; transform: scale(.985); } }
 @keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-emblem { from { opacity: 0; transform: translateY(-50%) scale(.92); } }
 @keyframes hero-cue { 0%, 100% { transform: scaleY(1); opacity: .55; } 50% { transform: scaleY(.55); opacity: .2; } }
 
 /* ---------- 유리 폴더 ---------- */
@@ -66,7 +72,8 @@ img, video { display: block; max-width: 100%; height: auto; }
   --gf-hinge: 0deg; --gf-lift: 42px; --gf-spread: 0px; --gf-fan: 0deg; --gf-stack: 13px;
   grid-row: 1; position: relative; isolation: isolate; cursor: pointer; width: calc(340px * var(--k)); height: calc(272px * var(--k)); margin: calc(112px * var(--k)) 0 64px;
 }
-.gf-root:hover:not([data-shut]), .gf-root:has(:focus-visible) { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
+/* 열린 폴더에는 적용하지 않는다. 적용하면 서류를 가리키는 순간 서류가 폴더 안으로 내려가 버린다. */
+.gf-root:not([data-open]):hover:not([data-shut]), .gf-root:not([data-open]):has(:focus-visible) { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
 .gf-root[data-open] { --gf-hinge: -24deg; --gf-lift: -92px; --gf-spread: 30px; --gf-fan: 3.4deg; --gf-stack: 31px; }
 .gf-stage { position: absolute; left: 0; top: 0; width: 340px; height: 272px; transform: scale(var(--k)); transform-origin: 0 0; }
 .gf-tilt { position: absolute; inset: 0; transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg)); transition: transform .9s var(--gf-ease); }
@@ -100,6 +107,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 .gf-lines i:nth-child(2) { width: 92%; } .gf-lines i:nth-child(3) { width: 64%; } .gf-lines i:nth-child(4) { width: 80%; }
 
 .gf-sheet--doc img { margin-top: 32px; object-position: 50% 0; border-top: 1px solid var(--line); }
+/* 서류가 여섯 장이라 닫혀 있을 때 간격을 좁혀야 맨 뒤 서류(한국사)가 폴더 위로 삐져나오지 않는다. */
+.gf-many { --gf-stack: 7px; }
 .gf-many[data-open] { --gf-stack: 27px; }
 
 /* 폴더를 열면 아래에 나오는 목록 */
@@ -321,9 +330,9 @@ figcaption, .note { font-size: 15px; line-height: 1.65; color: var(--soft); marg
 .k { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: #7a92c8; font-style: normal; }
 .k.ref { background: #bcbfc6; } .k.lit { background: #2656c4; } .k.dim { background: #d6ddee; } .k.es { background: #f0a000; }
 .k.no { background: #fff; outline: 1.5px dashed #d02238; color: #d02238; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; }
-.zoom { margin-top: 46px; }
+.story .zoom { margin-top: 46px; }
 .s3 .zoom { margin-top: 28px; }
-.zoom > p:first-child { margin-bottom: 10px; }
+.story .zoom > p:first-child { margin-bottom: 10px; }
 
 .s1 { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 560px); gap: 14px clamp(28px, 6vw, 96px); align-items: center; align-content: center; justify-content: center; }
 .s1-book { display: grid; align-content: end; gap: 2px; aspect-ratio: 3 / 3.5; padding: 24px 22px; background: var(--main); color: #fff; border-left: 12px solid #0d2259; }
@@ -481,6 +490,29 @@ tbody th { font-weight: 500; }
 td.yes { font-weight: 700; color: var(--main); }
 td.no { color: var(--soft); }
 
+/* ---------- 수강 과목 ---------- */
+.terms { padding-bottom: clamp(64px, 8vw, 120px); }
+.term { align-items: start; }
+.term h2 span { display: block; margin-top: 6px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--soft); }
+.course-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); border-top: 1.5px solid var(--ink); }
+.course-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; align-content: flex-start; gap: 6px 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.course-list b { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; }
+.tags { display: flex; gap: 6px; }
+.tag { padding: 1px 9px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 500; line-height: 1.6; white-space: nowrap; color: var(--soft); }
+.tag.must { border-color: var(--accent); color: var(--accent); }
+.tag.en { border-color: var(--ink); color: var(--ink); }
+/* 배운 내용이 있는 과목: 평소에는 이름과 구분만, 올리면 아래에 설명 카드가 떠오르고, 누르면 줄 안에 펼쳐져 고정된다. */
+.course-list .has-desc { position: relative; display: block; padding: 0; }
+.course-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; width: 100%; padding: 15px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.course-row b { word-break: keep-all; text-decoration: underline dotted #9aa0a8; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+.course-list .tags { margin: 0; }
+.course-row:hover b, .pinned .course-row b { color: var(--accent); }
+.course-row:focus-visible { outline-offset: -3px; }
+.course-desc { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% - 4px); padding: 16px 20px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 0 18px 36px -18px rgba(21, 23, 26, .35); font-size: 16px; line-height: 1.7; color: #3a3f47; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; pointer-events: none; }
+.has-desc:not(.pinned):hover .course-desc, .has-desc:not(.pinned):has(.course-row:focus-visible) .course-desc { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
+.pinned .course-desc { position: static; max-width: none; padding: 0 0 18px; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+.term.gap p { max-width: none; padding-top: 15px; border-top: 1.5px solid var(--line); color: var(--soft); }
+
 .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; background: var(--main); color: var(--on-main); padding: clamp(36px, 5vw, 72px) var(--gutter); text-decoration: none; }
 .next b { display: block; font-size: clamp(34px, 5vw, 72px); line-height: 1.15; letter-spacing: -0.03em; }
 .next:hover b { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -502,7 +534,7 @@ td.no { color: var(--soft); }
   .st-stage { height: 462px; }
   .sc { padding: 14px var(--pad); font-size: 15px; justify-content: flex-start; }
   .strip { height: 34px; gap: 1px; margin: 6px 0; }
-  .zoom { margin-top: 30px; }
+  .story .zoom { margin-top: 30px; }
   .s3 .zoom { margin-top: 12px; }
   .ends { font-size: 14px; } .ends b { font-size: 17px; }
   .keys { font-size: 14.5px; gap: 2px 16px; }
@@ -580,6 +612,10 @@ td.no { color: var(--soft); }
 @media (max-width: 480px) {
   .roles { grid-template-columns: minmax(0, 1fr); }
   .facts div { grid-template-columns: minmax(0, 1fr); }
+  .course-list { grid-template-columns: minmax(0, 1fr); }
+  .top { font-size: 15px; }
+  .top nav { gap: 12px; }
+  .term h2 span { display: inline; margin: 0 0 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

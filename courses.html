@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses, 김종연 포트폴리오</title>
+<meta name="description" content="전남대학교 인공지능학부에서 들은 전공 과목을 학기별로 정리했습니다.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=52">
+</head>
+<body class="courses">
+<div class="lead">
+  <header class="top">
+    <a href="index.html">Kim JongYoun</a>
+    <nav aria-label="사이트"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="courses.html" aria-current="page">Courses</a><a href="index.html#contact">Contact</a></nav>
+  </header>
+  <h1>Courses</h1>
+  <div class="lead-text">
+    <p>전남대학교 인공지능학부에서 들은 전공 과목을 중심으로 학기별로 정리했습니다. 이름에 점선이 있는 과목은 마우스를 올리면 배운 내용이 보이고, 누르면 펼친 채로 고정됩니다.</p>
+    <dl>
+      <div><dt>학교</dt><dd>전남대학교 인공지능학부</dd></div>
+      <div><dt>기간</dt><dd>2022년 1학기부터 2026년 2학기까지</dd></div>
+      <div><dt>과목</dt><dd>전공 22과목 (전공필수 4, 전공선택 18), 일반선택 1과목</dd></div>
+    </dl>
+  </div>
+</div>
+
+<main class="terms">
+  <section class="row term">
+    <h2>2022년 1학기<span>1과목</span></h2>
+    <ul class="course-list">
+        <li><b>공학설계입문</b><span class="tags"><span class="tag">전공선택</span></span></li>
+    </ul>
+  </section>
+  <section class="row term">
+    <h2>2022년 2학기<span>1과목</span></h2>
+    <ul class="course-list">
+        <li><b>C프로그래밍및실습</b><span class="tags"><span class="tag">전공선택</span></span></li>
+    </ul>
+  </section>
+  <section class="row term gap">
+    <h2>2023–2024<span>군 복무</span></h2>
+    <p>전역 후 2025년에 복학했습니다.</p>
+  </section>
+  <section class="row term">
+    <h2>2025년 1학기<span>6과목</span></h2>
+    <ul class="course-list">
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-dsa"><b>자료구조</b><span class="tags"><span class="tag must">전공필수</span></span></button><p class="course-desc" id="c-dsa">알고리즘 분석(Big-O)과 재귀, 배열, 구조체와 포인터, 연결 리스트(단일, 이중, 원형), 스택과 수식 변환부터 트리와 힙까지 기본 자료구조를 배웠습니다. 과제로 이진 탐색 트리의 세 가지 순회와 힙의 상향식, 하향식 구성을 C와 C++로 직접 짰습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-java"><b>JAVA프로그래밍및실습</b><span class="tags"><span class="tag must">전공필수</span></span></button><p class="course-desc" id="c-java">자바의 자료형과 연산자에서 시작해 클래스와 객체, 상속과 다형성, 추상 클래스와 인터페이스, 예외 처리, 제네릭과 컬렉션, 람다까지 객체지향 프로그래밍을 배웠습니다. 단원마다 실습 과제로 코드를 직접 짜서 냈습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-arch"><b>컴퓨터구조</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-arch">디지털 기초와 레지스터 전송, 마이크로 연산에서 시작해 기본 컴퓨터의 명령어 구조와 제어 장치 설계, 중앙처리장치, 파이프라인, 입출력 구성, 메모리 구성까지 컴퓨터가 명령어를 실행하는 과정을 배웠습니다. 단원마다 교재 연습문제를 풀어 냈습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-linux"><b>리눅스시스템</b><span class="tags"><span class="tag">전공선택</span><span class="tag en">영어 강의</span></span></button><p class="course-desc" id="c-linux">우분투 가상 머신을 직접 설치한 뒤 사용자와 계정, 파일과 디렉터리, 접근 권한, vi 편집기, 프로세스 관리(ps, top, nice), 파일 시스템(inode, mount, 디스크 쿼터), 부팅 과정과 런레벨까지 리눅스 시스템 관리를 영어 강의로 배웠습니다. 과제 10개를 터미널에서 직접 풀었습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-la"><b>선형대수학</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-la">연립일차방정식과 행 줄임에서 시작해 행렬 대수, 행렬식, 벡터 공간, 고윳값과 고유벡터, 직교성과 최소제곱법을 배웠습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-web"><b>웹프로그래밍및실습</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-web">HTML5 태그와 폼, CSS3 스타일과 박스 모델, 애니메이션, 자바스크립트 문법과 DOM, 이벤트, 브라우저 객체, 캔버스, HTTP와 쿠키, 웹 스토리지, 위치 정보까지 웹 페이지를 만드는 기술을 배웠습니다. 실습으로 제 소개 페이지를 만들고 Node.js Express로 간단한 서버도 띄워 봤습니다.</p></li>
+    </ul>
+  </section>
+  <section class="row term">
+    <h2>2025년 2학기<span>5과목</span></h2>
+    <ul class="course-list">
+        <li><b>인공지능</b><span class="tags"><span class="tag must">전공필수</span></span></li>
+        <li><b>알고리즘</b><span class="tags"><span class="tag must">전공필수</span></span></li>
+        <li><b>운영체제</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>이산수학</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>네트워크개론</b><span class="tags"><span class="tag">전공선택</span></span></li>
+    </ul>
+  </section>
+  <section class="row term">
+    <h2>2026년 1학기<span>5과목</span></h2>
+    <ul class="course-list">
+        <li><b>소프트웨어개발론</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>데이터베이스시스템</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>모바일응용소프트웨어</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>데이터통신</b><span class="tags"><span class="tag">전공선택</span></span></li>
+        <li><b>임베디드소프트웨어</b><span class="tags"><span class="tag">전공선택</span><span class="tag en">영어 강의</span></span></li>
+    </ul>
+  </section>
+  <section class="row term">
+    <h2>2026년 2학기<span>5과목</span></h2>
+    <ul class="course-list">
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-dl"><b>딥러닝</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-dl">퍼셉트론과 오류 역전파에서 시작해 CNN, 최적화와 규제, 전이학습, GAN, RNN과 LSTM까지 신경망이 학습되는 원리를 배웠습니다. 과제에서는 MNIST를 분류하는 CNN의 학습률과 배치 크기를 함께 조절해 정확도를 98.78%에서 99.05%로 올렸고, GAN, LSGAN, DCGAN을 직접 학습시키며 모드 붕괴를 확인했습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-cv"><b>영상이해</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-cv">OpenCV 영상 처리부터 물체 검출과 분할(RCNN, YOLO), 물체 추적, 비전 트랜스포머(ViT, DETR, Swin), 3차원 비전, 확산 모델까지 컴퓨터 비전 전반을 배웠습니다. 과제로 YOLOv3, MediaPipe, ViT, PointNet을 직접 실행해 봤습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-ds"><b>데이터과학</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-ds">관계가 있는 데이터를 그래프로 나타내고 예측하는 그래프 표현 학습을 배웠습니다. 사람이 설계하는 노드 특징, node2vec 같은 노드 임베딩, 이웃의 정보를 모으는 GNN(GCN, GraphSAGE, GAT)의 차이를 작은 그래프로 한 단계씩 계산하며 익혔습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-cap"><b>산학협력프로젝트<wbr>(캡스톤디자인)</b><span class="tags"><span class="tag">전공선택</span></span></button><p class="course-desc" id="c-cap">전남대 학생의 학사 일정과 캠퍼스 생활을 돕는 AI 에이전트를 팀으로 만들었습니다. 저는 공강 시간 안에 다녀올 수 있는 식당을 골라 주는 식사 추천을 맡아, 도보 경로로 왕복 시간을 계산하는 추천 엔진과 식당 데이터를 모으는 도구를 만들었습니다.</p></li>
+        <li class="has-desc"><button class="course-row" type="button" aria-expanded="false" aria-controls="c-da"><b>데이터분석과 AI기초</b><span class="tags"><span class="tag">일반선택</span></span></button><p class="course-desc" id="c-da">파이썬 기초에서 시작해 넘파이와 판다스로 데이터를 정리하고 시각화한 뒤, 회귀와 분류, K-means 군집화까지 데이터 분석을 처음부터 끝까지 해 봤습니다.</p></li>
+    </ul>
+  </section>
+</main>
+
+<a class="next" href="index.html#work"><span>다음으로<b>Work</b></span><span>프로젝트와 대회, 자격증 보기</span></a>
+<script src="assets/courses.js?v=52"></script>
+</body>
+</html>
