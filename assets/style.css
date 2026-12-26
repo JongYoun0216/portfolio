@@ -124,7 +124,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 /* 자격증 증명서 */
 .certs { border-top: 1px solid var(--line); padding-top: clamp(28px, 3vw, 44px); }
-.cert-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(16px, 2vw, 30px); padding: 0 var(--gutter); }
+.cert-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px clamp(16px, 2vw, 30px); padding: 0 var(--gutter); }
 .cert-grid li { font-size: 15.5px; line-height: 1.55; color: var(--soft); }
 .cert-grid li > span { display: block; }
 .cert-grid a { display: block; color: var(--ink); text-decoration: none; }
