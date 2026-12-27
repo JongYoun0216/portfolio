@@ -16,6 +16,7 @@
 .hoguk { --main: #24503f; --on-main: #fff6da; }
 .thu   { --main: #16357f; --on-main: #fff; }
 .notice { --main: #2aabee; --on-main: #15171a; --mark: #1677b3; }
+.wemeet { --main: #1c3fd1; --on-main: #fff; }
 .courses { --main: #1c3fd1; --on-main: #fff; }
 
 @view-transition { navigation: auto; }
@@ -164,8 +165,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 .work:hover, .work:focus-visible { background: var(--main); color: var(--on-main); }
 .work:focus-visible { outline-offset: -6px; outline-color: var(--on-main); }
 .work h4 { margin: 0; font: 800 clamp(64px, 9.4vw, 150px)/0.92 var(--display); letter-spacing: -0.01em; }
-.hoguk.work h4, .hoguk .lead h1, .thu.work h4, .thu .lead h1, .notice.work h4, .notice .lead h1 { font-family: var(--text); font-weight: 700; letter-spacing: -0.06em; }
-.hoguk.work h4, .thu.work h4, .notice.work h4 { margin: 0; font-size: clamp(50px, 6.6vw, 106px); line-height: 1.06; white-space: nowrap; }
+.hoguk.work h4, .hoguk .lead h1, .thu.work h4, .thu .lead h1, .notice.work h4, .notice .lead h1, .wemeet.work h4, .wemeet .lead h1 { font-family: var(--text); font-weight: 700; letter-spacing: -0.06em; }
+.hoguk.work h4, .thu.work h4, .notice.work h4, .wemeet.work h4 { margin: 0; font-size: clamp(50px, 6.6vw, 106px); line-height: 1.06; white-space: nowrap; }
 .work p { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; font-weight: 500; }
 .work ul { margin-top: 14px; font-size: 16px; line-height: 1.7; }
 .work .go { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
@@ -176,6 +177,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .t-hoguk { view-transition-name: hoguk; }
 .t-thu { view-transition-name: thu; }
 .t-notice { view-transition-name: notice; }
+.t-wemeet { view-transition-name: wemeet; }
 
 /* ---------- PIMM의 구겨지는 바코드 ---------- */
 .try { padding-top: clamp(52px, 7vw, 104px); }
@@ -244,7 +246,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 /* ---------- 프로젝트 상세 ---------- */
 .lead { background: var(--main); color: var(--on-main); padding-bottom: clamp(110px, 17vw, 270px); }
 .lead h1 { font: 800 clamp(84px, 17vw, 270px)/0.86 var(--display); padding: clamp(18px, 3vw, 44px) var(--gutter) 0; letter-spacing: -0.015em; }
-.hoguk .lead h1, .thu .lead h1, .notice .lead h1 { font-size: clamp(66px, 14vw, 220px); line-height: 1; }
+.hoguk .lead h1, .thu .lead h1, .notice .lead h1, .wemeet .lead h1 { font-size: clamp(66px, 14vw, 220px); line-height: 1; }
 .lead-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(32px, 7vw, 110px); padding: clamp(22px, 3vw, 42px) var(--gutter) 0; }
 .lead-text > p { font-size: clamp(19px, 1.75vw, 24px); line-height: 1.65; font-weight: 500; letter-spacing: -0.01em; }
 .lead dl div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 16px; padding: 7px 0; font-size: 16px; line-height: 1.6; }
@@ -269,6 +271,7 @@ figcaption, .note { font-size: 15px; line-height: 1.65; color: var(--soft); marg
 .hoguk .cases { background: #ffcf57; }
 .thu .cases { background: #e3eafb; }
 .notice .cases { background: #e3f4fd; }
+.wemeet .cases { background: #e6ebfb; }
 
 /* ---------- 공지 알리미 ---------- */
 .shot img { width: 100%; border: 1px solid var(--line); background: #fff; }
@@ -298,6 +301,8 @@ figcaption, .note { font-size: 15px; line-height: 1.65; color: var(--soft); marg
 .msg-btn { display: block; margin-top: 12px; padding: 8px 0; border-radius: 8px; background: rgba(0, 0, 0, .06); text-align: center; font-weight: 500; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 2.4vw, 32px); }
 .shots figure:first-child { grid-column: 1 / -1; }
+.shots.pair figure:first-child { grid-column: auto; }
+.shots.pair { align-items: start; }
 .shots a { display: block; }
 .shots a:hover img { border-color: var(--ink); }
 .shots img { width: 100%; }
@@ -685,3 +690,25 @@ td.no { color: var(--soft); }
 .film video, .shot img, .shots img, .msg, .screens img, .course > img, .work img, .story { border-radius: var(--r); corner-shape: squircle; }
 .roles img, .spots img { border-radius: var(--r-s); corner-shape: squircle; }
 .story { overflow: clip; }
+
+/* WeMeet: 가져온 API 표, 크게 보기 사진 */
+.apis { width: 100%; border-collapse: collapse; font-size: 16px; }
+.apis th { text-align: left; font-size: 14px; font-weight: 700; color: #575c63; padding: 0 14px 10px 0; border-bottom: 2px solid var(--ink); }
+.apis td { vertical-align: top; padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line); }
+.apis td:first-child { width: 34%; }
+.apis td.lim { width: 9em; white-space: nowrap; font-weight: 700; color: var(--main); }
+.apis td b { display: block; font-size: 17px; }
+.apis code { display: block; margin-top: 4px; font: 13.5px/1.5 ui-monospace, Consolas, monospace; color: #575c63; word-break: break-all; }
+.apis small { font-weight: 400; color: #575c63; }
+.detail a { display: block; max-width: 860px; margin: 0 auto; }
+.detail img { width: 100%; border-radius: var(--r); corner-shape: squircle; }
+.detail figcaption { max-width: 860px; margin: 12px auto 0; }
+@media (max-width: 820px) {
+  .apis thead { display: none; }
+  .apis tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .apis td { display: block; width: auto !important; padding: 2px 0; border: 0; white-space: normal !important; }
+  .apis td.lim { margin-top: 6px; font-size: 14.5px; }
+  .apis td.lim::before { content: "하루 한도 "; font-weight: 400; color: #575c63; }
+  .apis td.lim br { display: none; }
+  .apis td.lim small::before { content: " "; }
+}

@@ -7,6 +7,7 @@
 - `hoguk.html` 군학연계 프로젝트
 - `thu.html` AICOSS-THU 캡스톤
 - `notice.html` 취미 폴더의 공지 알리미 (서비스 주소와 저장소는 로그인이 없어 링크하지 않습니다)
+- `wemeet.html` 취미 폴더의 WeMeet (서비스 주소는 링크하지 않고 캡처만 씁니다)
 - `courses.html` 학기별 전공 수강 과목 (성적은 넣지 않습니다)
 - `assets/hero.js` 메인 첫 화면. 이름(`index.html`의 `#draw` 글자)의 윤곽선이 그려지고 다 그려지면 다시 그립니다. 이름이나 글자 크기를 바꾸면 선 길이는 자동으로 다시 잽니다.
 - `assets/folders.js` 메인의 유리 폴더. 폴더 안의 서류와 아래 목록은 `index.html`에 있습니다.

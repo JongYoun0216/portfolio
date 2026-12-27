@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeMeet, 김종연 포트폴리오</title>
+<meta name="description" content="친구들의 출발 위치와 이동 수단을 넣으면 모두에게 공평한 약속 장소를 추천해 주는 웹페이지 WeMeet를 정리했습니다.">
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=61">
+</head>
+<body class="wemeet">
+<div class="lead">
+  <header class="top">
+    <a href="index.html">Kim JongYoun</a>
+    <nav aria-label="사이트"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="courses.html">Courses</a><a href="index.html#contact">Contact</a></nav>
+  </header>
+  <h1 class="t-wemeet">WeMeet</h1>
+  <div class="lead-text">
+    <p>친구들과 만날 곳을 정할 때 한 사람만 멀리 오지 않도록, 모두에게 공평한 가게를 찾아 주는 웹페이지입니다. 각자 출발 위치와 이동 수단(도보, 대중교통, 자동차)을 넣고 업종을 고르면, 실제 길찾기 시간으로 가게를 비교해서 가장 오래 걸리는 사람의 시간이 짧고 사람 사이의 차이도 작은 곳부터 보여 줍니다.</p>
+    <dl>
+      <div><dt>과정</dt><dd>취미로 만든 개인 프로젝트, 2026년 12월</dd></div>
+      <div><dt>역할</dt><dd>기획, 개발, 배포 모두 혼자</dd></div>
+      <div><dt>기술</dt><dd>HTML, CSS, JavaScript(빌드 없음), Supabase(Edge Functions, PostgreSQL), GitHub Pages</dd></div>
+      <div><dt>데이터</dt><dd>카카오맵 API, 카카오모빌리티 길찾기, 공공데이터포털 버스 정보(TAGO)</dd></div>
+    </dl>
+  </div>
+</div>
+
+<main>
+<figure class="film shot">
+  <img src="assets/media/wemeet-result.webp" width="2000" height="1250" alt="위쪽에 세 사람의 출발 위치 알약과 업종, 기준, 장소 찾기 버튼이 있고, 지도 왼쪽에 1위 가게 카드와 추천 순위 목록, 지도에 사람별 경로 선이 보이는 화면">
+  <figcaption>전남대(대중교통), 광주시청(대중교통), 광주송정역(자동차)에서 출발하는 세 사람으로 카페를 찾은 화면. 근처 카페 45곳 가운데 12곳의 실제 이동 시간을 비교했고, 왼쪽 카드에 1위 가게까지 사람별 시간이, 지도에 사람별 경로가 나옵니다.</figcaption>
+</figure>
+
+<section class="row">
+  <h2>어디가 공평한지 이렇게 고릅니다</h2>
+  <div>
+    <p>세 사람의 평균 지점에서 가까운 가게를 고르면 간단하지만, 두 사람이 가까이 살고 한 사람만 떨어져 있으면 평균 지점이 두 사람 쪽으로 끌려가 혼자 먼 사람이 손해를 봅니다. 그래서 기준점과 순위를 모두 "가장 오래 걸리는 사람"을 중심으로 정했습니다.</p>
+    <ol class="steps">
+      <li><strong>기준점 잡기</strong><p>가장 먼 사람까지의 직선거리가 가장 짧아지는 점(사람들을 모두 담는 가장 작은 원의 중심)을 구합니다.</p></li>
+      <li><strong>가게 받기</strong><p>그 점에서 사람들이 퍼진 거리의 1.2배(1~5km) 안의 가게를 가까운 순으로 최대 45곳 받습니다. 하나도 없으면 범위를 넓혀 한 번 더 찾습니다.</p></li>
+      <li><strong>후보 추리기</strong><p>길찾기는 (사람 수 × 가게 수)만큼 불러야 해서, 직선거리 기준 네 가지를 돌아가며 6~12곳만 고릅니다. 한 번 찾을 때 길찾기는 50건 안쪽입니다.</p></li>
+      <li><strong>실제 시간 조회</strong><p>사람마다 고른 수단으로 후보까지의 시간과 경로를 받습니다. 대중교통은 타는 정류장의 실시간 도착 정보로 기다리는 시간을 더합니다.</p></li>
+      <li><strong>순위 매기기</strong><p>기본 기준 "균형"은 가장 오래 걸리는 시간에 사람 사이 차이의 절반을 더한 값입니다. "차이 작게", "평균 짧게"로 바꿀 수도 있습니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="course">
+  <h2>가져온 API</h2>
+  <table class="apis">
+    <thead><tr><th>API</th><th>쓰는 곳</th><th>하루 한도</th></tr></thead>
+    <tbody>
+      <tr><td><b>카카오맵 JavaScript SDK</b></td><td>지도, 사람과 가게 표시, 사람별 경로 선</td><td class="lim">300,000건</td></tr>
+      <tr><td><b>카카오 로컬, 장소 검색</b><code>/v2/local/search/category · keyword</code></td><td>기준점 주변 가게 찾기. 카페, 식당은 업종 코드로 찾고, 술집, 패스트푸드, 노래방, PC방은 키워드로 찾은 뒤 분류 이름으로 거릅니다.</td><td class="lim" rowspan="2">100,000건</td></tr>
+      <tr><td><b>카카오 로컬, 주소 변환</b><code>/v2/local/search/address · geo/coord2address</code></td><td>출발 위치 검색 후보, 지도에서 누른 곳의 주소</td></tr>
+      <tr><td><b>카카오 도보 길찾기</b><code>/v2/routing/walk</code></td><td>도보 시간과 경로. 넓은 길 우선보다 짧게 나오는 최단 경로로 묻습니다.</td><td class="lim">1,000건</td></tr>
+      <tr><td><b>카카오 대중교통 길찾기</b><code>/v2/routing/publictraffic</code></td><td>버스 노선과 정류장, 걷는 구간, 요금</td><td class="lim">1,000건</td></tr>
+      <tr><td><b>카카오모빌리티 자동차 길찾기</b><code>/v1/directions</code></td><td>자동차 시간과 경로</td><td class="lim">10,000건</td></tr>
+      <tr><td><b>TAGO 버스정류소정보</b><code>getSttnNoList · getCrdntPrxmtSttnList</code></td><td>카카오 경로의 타는 정류장 좌표로 공공데이터의 정류소 번호 찾기</td><td class="lim" rowspan="2">1,000건<br><small>서버 기준</small></td></tr>
+      <tr><td><b>TAGO 버스도착정보</b><code>getSttnAcctoArvlPrearngeInfoList</code></td><td>타는 정류장에 곧 오는 버스와 남은 시간</td></tr>
+    </tbody>
+  </table>
+  <p class="note">하루 한도는 무료로 쓸 수 있는 양에 맞춰 서버가 막는 기준입니다. TAGO는 실제 계정 한도를 확인하지 못해 서버에서 1,000건으로 정했습니다.</p>
+</section>
+
+<section class="row">
+  <h2>왜 카카오로 통일했는지</h2>
+  <div>
+    <p>처음에는 키 없이 쓸 수 있는 OpenStreetMap 계열로 만들었다가, 국내 지도 서비스로 바꾸기로 하고 네이버, 카카오, T map을 비교했습니다. 네이버 지역 검색은 키워드로만 찾고 한 번에 5건까지라 좌표 주변의 가게를 모을 수 없었고, 네이버 길찾기는 자동차만 지원했습니다. 카카오는 좌표와 반경으로 가게를 최대 45곳까지 받을 수 있고, 도보, 대중교통, 자동차 길찾기를 같은 키로 쓸 수 있어서 카카오로 통일했습니다.</p>
+    <p>카카오 대중교통 응답에는 실시간 도착 정보가 없어서, 버스 쪽만 공공데이터포털의 국토교통부 버스 정보를 붙였습니다. 광주 버스가 지원 지역에 들어 있는 것을 확인하고 골랐습니다.</p>
+    <ul class="perks">
+      <li><b>키는 서버에만</b><span>REST 키와 공공데이터 키는 Supabase Edge Function의 비밀값에만 있고 화면으로 내려가지 않습니다. 다른 사이트에서 온 요청은 서버가 거절합니다.</span></li>
+      <li><b>무료 한도에서 멈춤</b><span>서버가 API별 하루 사용량을 DB에 세고, 무료 한도에 닿으면 카카오를 부르지 않고 오늘은 다 썼다고 알립니다. 카카오가 한도 초과라고 답해도 그날은 막아서 요금이 나가지 않습니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="row">
+  <h2>크게 보기와 실시간 버스</h2>
+  <div>
+    <p>가게를 고정하고 "크게 보기"를 누르면 왼쪽 카드가 지도 가운데로 커지면서 사람마다 가는 길이 정류장 단위로 나옵니다. 사람은 가로 한 줄에 놓고 옆으로 넘겨 봅니다. 버스를 타는 사람은 타는 정류장 아래에 곧 오는 차가 붙고, "실시간 다시 확인"으로 다시 불러올 수 있습니다.</p>
+    <p>커지는 동작은 React 카드 컴포넌트를 참고했는데, 이 프로젝트는 빌드 없이 쓰는 JavaScript라 방식만 옮겼습니다. 작은 모습과 큰 모습의 크기를 실제로 잰 뒤 스프링 하나로 크기와 제목 글자 크기를 함께 움직이고, 틀, 제목, 내용 순서로 나타나게 했습니다.</p>
+  </div>
+</section>
+<figure class="course detail">
+  <a href="assets/media/wemeet-detail.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/wemeet-detail.webp" width="1540" height="1560" alt="1위 가게 카드를 크게 연 모습. 위에 가장 오래 35분, 차이 25분, 평균 19분이 있고, 아래에 나와 친구 1의 대중교통 경로가 출발, 타는 정류장과 노선, 내리는 정류장, 도착 순서의 세로 타임라인으로 나온다" loading="lazy"></a>
+  <figcaption>크게 보기. 새벽 2시쯤 캡처해서 타는 정류장에 "도착 예정 정보가 없다"는 안내가 나와 있습니다.</figcaption>
+</figure>
+
+<section class="course">
+  <h2>화면</h2>
+  <div class="shots pair">
+    <figure>
+      <a href="assets/media/wemeet-search.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/wemeet-search.webp" width="1060" height="960" alt="출발 위치 추가 칸에 광주역을 입력하자 아래에 장소 후보 여섯 개가 뜨고, 첫 후보에 Enter 표시가 있는 화면" loading="lazy"></a>
+      <figcaption>출발 위치 추가. 글자를 치면 후보가 바로 뜨고 Enter나 클릭으로 사람이 늘어납니다. 지도의 빈 곳을 눌러 그 자리를 추가할 수도 있습니다.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/media/wemeet-mode.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/wemeet-mode.webp" width="1020" height="680" alt="친구 1 알약을 눌러 연 상자에 도보, 대중교통, 자동차 선택과 위치 바꾸기 칸, 모두 대중교통으로 버튼이 있는 화면" loading="lazy"></a>
+      <figcaption>사람 알약을 누르면 이동 수단을 고르고 위치를 바꿀 수 있습니다. "모두 대중교통으로"로 한 번에 맞출 수도 있습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row">
+  <h2>만든 것</h2>
+  <dl class="jobs">
+    <div><dt>출발 위치 넣기</dt><dd>처음에는 "+ 친구 추가"를 누르고 상자에서 검색과 지도 모드를 고르는 방식이었는데, 써 보니 단계가 많았습니다. 지금은 검색창 하나로 바로 추가하거나 지도를 눌러 그 자리에서 추가하고, 위치가 없는 빈 사람은 만들지 않습니다.</dd></div>
+    <div><dt>추천과 지도</dt><dd>가게 표시에는 순위와 가장 오래 걸리는 시간을 적고, 마우스를 올리면 왼쪽 카드와 사람별 경로가 그 가게로 바뀌며 누르면 고정됩니다. 추천 순위 목록의 줄도 같은 방식으로 움직입니다.</dd></div>
+    <div><dt>서버</dt><dd>서버 코드는 한 파일에 두고 내 PC의 Node 개발 서버와 배포한 Supabase Edge Function이 함께 씁니다. 사용량과 정류소 목록을 PC에서는 파일에, 배포본에서는 DB에 저장하는 부분만 다릅니다.</dd></div>
+    <div><dt>배포</dt><dd>화면은 GitHub Pages, 서버는 Supabase 무료 요금제로 올렸습니다. 배포한 화면에서 지도, 출발 위치 추가, 추천, 경로 선까지 확인했습니다.</dd></div>
+  </dl>
+</section>
+
+<section class="cases">
+  <h2>해결한 문제</h2>
+
+  <article class="case">
+    <h3>카카오 대중교통 시간에는 버스를 기다리는 시간이 거의 없었습니다</h3>
+    <div>
+      <p>카카오 경로의 전체 시간에서 각 구간 시간을 빼 보니, 남는 시간이 정류장까지 걷는 시간과 1~2분밖에 차이 나지 않았습니다. 버스를 기다리는 시간이 거의 들어 있지 않다는 뜻이라, 그대로 쓰면 버스를 오래 기다려야 하는 사람도 시간이 짧게 나옵니다.</p>
+      <p>그래서 첫 버스 구간의 시작 좌표로 30m 안의 공공데이터 정류소를 찾고(같은 이름의 건너편 정류소는 30~40m 떨어져 있어 구분됩니다), 도착 예정 버스 가운데 정류장까지 걸어간 뒤에 오는 첫 차를 골라 기다리는 시간을 카카오 시간에 더했습니다. 노선 이름은 "마을777(평일운행)"과 "777"처럼 표기가 달라서 숫자만 뽑아 맞춥니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>대중교통으로 찾으면 3초가 걸렸습니다</h3>
+    <div>
+      <p>추측으로 고치지 않고 단계별로 시간을 쟀습니다. 가게 검색 0.2초, 도보 36건 0.4초, 자동차 12건 0.3초는 빨랐고, 공공데이터의 "좌표로 정류소 찾기"가 한 건에 1~1.5초씩 걸리는 것이 원인이었습니다.</p>
+      <p>도시의 정류소 전체(광주 4,397곳)를 한 번 받아 DB에 두고 가장 가까운 정류소는 서버 안에서 계산하도록 바꿨습니다. 목록은 30일마다 새로 받고, 같은 요청은 진행 중인 것을 함께 기다리며, 실시간 조회는 병렬로 보냅니다. 두 사람 기준 3초가 0.7초로 줄었습니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>순위 목록에 마우스를 올리면 화면이 떨렸습니다</h3>
+    <div>
+      <p>계산이 느린 줄 알았는데, 원인은 배치였습니다. 위쪽 카드의 높이가 가게마다 298px, 321px처럼 달라서 아래 목록이 밀렸고, 마우스 아래의 줄이 바뀌면서 미리 보기가 풀렸다 걸렸다를 반복했습니다. 카드 높이를 한 결과 안에서 고정하고, 경로 선은 가게마다 한 번만 만들어 켜고 끄도록 바꿨습니다.</p>
+    </div>
+  </article>
+</section>
+
+<section class="result">
+  <h2>결과</h2>
+  <div>
+    <ul>
+      <li>광주에서 도보, 대중교통, 자동차를 섞은 세 사람으로 실제 추천까지 확인했습니다. 근처 카페 45곳 가운데 12곳을 비교하는 데 길찾기 50건 안쪽을 씁니다.</li>
+      <li>대중교통 검색 시간을 3초에서 0.7초로 줄였습니다.</li>
+      <li>GitHub Pages와 Supabase 무료 요금제로 배포했고, 모든 API가 무료 한도에서 멈추게 해서 돈이 들지 않습니다.</li>
+    </ul>
+    <p class="learn">여러 회사의 지도와 교통 API를 엮어 본 프로젝트입니다. 화면보다 "한 번 찾을 때 API를 몇 건 쓰는지"를 먼저 계산해야 무료로 운영할 수 있다는 것을 배웠습니다. 실시간 버스는 문서의 응답 모양대로 만든 가짜 서버로만 시험했고, 버스가 다니는 시간에 실제로 반영되는지는 아직 확인하지 못했습니다. 갈아탈 때 기다리는 시간과 지하철, 링크를 보내 친구가 직접 위치를 넣는 기능이 다음 과제입니다.</p>
+  </div>
+</section>
+</main>
+
+<a class="next notice" href="notice.html"><span>다른 취미<b>공지 알리미</b></span><span>새 글을 텔레그램과 카카오톡으로 알려 주는 웹사이트</span></a>
+</body>
+</html>
