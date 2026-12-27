@@ -713,33 +713,33 @@ td.no { color: var(--soft); }
   .apis td.lim small::before { content: " "; }
 }
 
-/* WeMeet 페이지 가독성: 글씨와 사진을 줄이고 내용 폭을 1160px 안으로 */
-.wemeet main, .wemeet .lead-text, .wemeet .lead h1, .wemeet .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
-.wemeet { font-size: 16px; line-height: 1.75; }
-.wemeet h2 { font-size: clamp(24px, 2.3vw, 32px); }
-.wemeet h3 { font-size: clamp(18px, 1.5vw, 21px); }
-.wemeet .lead { padding-bottom: clamp(90px, 11vw, 170px); }
-.wemeet .lead h1 { font-size: clamp(56px, 9vw, 136px); }
-.wemeet .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
-.wemeet .lead dl div { font-size: 15px; }
-.wemeet .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
-.wemeet .row, .wemeet .result { padding-top: clamp(44px, 5vw, 76px); }
-.wemeet .course, .wemeet .cases { margin-top: clamp(44px, 5vw, 76px); }
-.wemeet .cases { padding-block: clamp(40px, 5vw, 72px); }
-.wemeet .result { padding-bottom: clamp(44px, 5vw, 76px); }
-.wemeet .course h2 { margin-bottom: 18px; }
-.wemeet .row h2 { max-width: 11em; }
-.wemeet .steps { margin-top: 20px; }
-.wemeet .steps li { padding: 10px 0; }
-.wemeet .steps li::before { font-size: 22px; }
-.wemeet .jobs dt, .wemeet .perks b { font-size: 17px; }
-.wemeet .jobs div + div { margin-top: 18px; }
-.wemeet .perks { margin: 18px 0; }
-.wemeet .perks li { padding: 13px 0; }
-.wemeet .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
-.wemeet .result ul:not(.bars) li { padding: 10px 0; }
-.wemeet .next b { font-size: clamp(28px, 3.4vw, 48px); }
-.wemeet figcaption, .wemeet .note { font-size: 14px; }
+/* 프로젝트 페이지 가독성: 글씨와 사진을 줄이고 내용 폭을 1160px 안으로 (WeMeet에서 먼저 맞춘 값) */
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) main, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead-text, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead h1, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) { font-size: 16px; line-height: 1.75; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) h2 { font-size: clamp(24px, 2.3vw, 32px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) h3 { font-size: clamp(18px, 1.5vw, 21px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead { padding-bottom: clamp(90px, 11vw, 170px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead h1 { font-size: clamp(56px, 9vw, 136px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .lead dl div { font-size: 15px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .row, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .result { padding-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .course, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .cases { margin-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .cases { padding-block: clamp(40px, 5vw, 72px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .result { padding-bottom: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .course h2 { margin-bottom: 18px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .row h2 { max-width: 11em; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .steps { margin-top: 20px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .steps li { padding: 10px 0; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .steps li::before { font-size: 22px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .jobs dt, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .perks b { font-size: 17px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .jobs div + div { margin-top: 18px; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .perks { margin: 18px 0; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .perks li { padding: 13px 0; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .result ul:not(.bars) li { padding: 10px 0; }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .next b { font-size: clamp(28px, 3.4vw, 48px); }
+body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) figcaption, body:is(.wemeet, .pimm, .hoguk, .thu, .notice, .courses) .note { font-size: 14px; }
 .wemeet .apis { font-size: 14.5px; }
 .wemeet .apis td { padding: 11px 14px 11px 0; }
 .wemeet .apis td b { font-size: 15.5px; }
