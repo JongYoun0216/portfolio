@@ -1,4 +1,4 @@
-// 메인의 유리 폴더 세 개. 폴더를 누르면 안의 서류가 올라오고 아래에 그 폴더의 목록이 나온다.
+// 메인의 유리 폴더 네 개. 폴더를 누르면 안의 서류가 올라오고 아래에 그 폴더의 목록이 나온다.
 // 뒤판의 무늬는 이미지가 아니라 노이즈로 그린다. (Glass Folder Cards 컴포넌트를 React 없이 옮긴 것)
 (() => {
   const folders = [...document.querySelectorAll(".gf-root")];
@@ -78,6 +78,7 @@
   const ART = {
     ember: { colors: ["#07090c", "#16252c", "#3d5f68", "#1a1416", "#a3201a", "#ef4a2b", "#ff8a5c"], scale: 0.62, warp: 3.2, angle: -0.5, gloss: 0.55, veins: 0.6 },
     verdant: { colors: ["#070b08", "#173024", "#4f7a5a", "#141812", "#a7843a", "#e9cf87", "#fbf3d6"], scale: 0.7, warp: 3.4, angle: 2.1, gloss: 0.5, veins: 0.5 },
+    lagoon: { colors: ["#05080d", "#0e2236", "#1f5f8b", "#101820", "#1c8fd6", "#5cc8f5", "#e6f7ff"], scale: 0.66, warp: 3.0, angle: 1.1, gloss: 0.5, veins: 0.45 },
     aurora: { streak: true, colors: ["#f4efe9", "#e9c2b8", "#c2433f", "#2a1e2a", "#22395e", "#6f97c2", "#e5edf4"], scale: 0.7, warp: 1.4, angle: -0.62, gloss: 0.18, veins: 0 },
   };
   const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };

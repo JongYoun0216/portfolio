@@ -66,7 +66,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 /* ---------- 유리 폴더 ---------- */
 #work { overflow-x: clip; background: radial-gradient(#15171a26 1.1px, transparent 1.4px) 0 0 / 22px 22px; }
-.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; }
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; padding: 0 var(--gutter); }
+.shelf > .panel { margin-inline: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); }
 .gf-root {
   --k: 1; --gf-px: 0; --gf-py: 0;
   --gf-ease: cubic-bezier(.2, .8, .2, 1); --gf-spring: cubic-bezier(.34, 1.36, .5, 1);
@@ -646,8 +647,16 @@ td.no { color: var(--soft); }
   table { font-size: 14px; }
 }
 @media (min-width: 821px) and (max-width: 1180px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow li + li::before { left: 24px; top: -19px; transform: rotate(135deg); } .asks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tagged { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 821px) and (max-width: 1180px) { .gf-root { --k: .74; } .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1500px) { .gf-root { --k: 1.16; } }
+/* 폴더 네 개: 넓은 화면은 한 줄, 중간 폭은 두 줄로 두 개씩, 휴대폰은 한 줄에 하나 */
+@media (min-width: 1181px) and (max-width: 1439px) { .gf-root { --k: .76; } }
+@media (min-width: 1440px) { .gf-root { --k: .86; } }
+@media (min-width: 1800px) { .gf-root { --k: 1.06; } }
+@media (min-width: 821px) and (max-width: 1180px) {
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-root { --k: .9; grid-row: auto; }
+  .panel { grid-row: 3; }
+  .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 370px) { .gf-root { --k: .88; } }
 @media (max-width: 480px) {
   .roles { grid-template-columns: minmax(0, 1fr); }
