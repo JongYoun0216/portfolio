@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=61">
+<link rel="stylesheet" href="assets/style.css?v=62">
 </head>
 <body class="wemeet">
 <div class="lead">
@@ -31,9 +31,9 @@
 </div>
 
 <main>
-<figure class="film shot">
-  <img src="assets/media/wemeet-result.webp" width="2000" height="1250" alt="위쪽에 세 사람의 출발 위치 알약과 업종, 기준, 장소 찾기 버튼이 있고, 지도 왼쪽에 1위 가게 카드와 추천 순위 목록, 지도에 사람별 경로 선이 보이는 화면">
-  <figcaption>전남대(대중교통), 광주시청(대중교통), 광주송정역(자동차)에서 출발하는 세 사람으로 카페를 찾은 화면. 근처 카페 45곳 가운데 12곳의 실제 이동 시간을 비교했고, 왼쪽 카드에 1위 가게까지 사람별 시간이, 지도에 사람별 경로가 나옵니다.</figcaption>
+<figure class="film">
+  <video src="assets/media/wemeet-demo.mp4" poster="assets/media/wemeet-demo-poster.webp" width="1440" height="900" autoplay muted loop playsinline controls preload="metadata" aria-label="WeMeet 사용 과정 녹화"></video>
+  <figcaption>배포한 WeMeet를 직접 녹화한 영상(1.2배속). 출발 위치 세 곳을 검색해 넣고, 사람마다 이동 수단(대중교통, 도보, 자동차)을 고른 뒤 카페를 찾습니다. 순위 목록에 마우스를 올리면 카드와 경로가 바뀌고, 가게를 고정해 크게 보기를 엽니다.</figcaption>
 </figure>
 
 <section class="row">
@@ -94,7 +94,11 @@
 
 <section class="course">
   <h2>화면</h2>
-  <div class="shots pair">
+  <div class="shots">
+    <figure>
+      <a href="assets/media/wemeet-result.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/wemeet-result.webp" width="2000" height="1250" alt="위쪽에 세 사람의 출발 위치 알약과 업종, 기준, 장소 찾기 버튼이 있고, 지도 왼쪽에 1위 가게 카드와 추천 순위 목록, 지도에 사람별 경로 선이 보이는 화면" loading="lazy"></a>
+      <figcaption>결과 화면. 전남대, 광주시청(대중교통)과 광주송정역(자동차)에서 출발해 카페를 찾았고, 근처 카페 45곳 가운데 12곳의 실제 이동 시간을 비교했습니다.</figcaption>
+    </figure>
     <figure>
       <a href="assets/media/wemeet-search.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/wemeet-search.webp" width="1060" height="960" alt="출발 위치 추가 칸에 광주역을 입력하자 아래에 장소 후보 여섯 개가 뜨고, 첫 후보에 Enter 표시가 있는 화면" loading="lazy"></a>
       <figcaption>출발 위치 추가. 글자를 치면 후보가 바로 뜨고 Enter나 클릭으로 사람이 늘어납니다. 지도의 빈 곳을 눌러 그 자리를 추가할 수도 있습니다.</figcaption>
