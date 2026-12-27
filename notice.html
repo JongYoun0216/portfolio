@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지 알리미, 김종연 포트폴리오</title>
+<meta name="description" content="학과 사업단 공지와 대외활동 사이트에 새 글이 올라오면 텔레그램과 카카오톡으로 알려 주는 개인용 웹사이트 공지 알리미를 정리했습니다.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=57">
+</head>
+<body class="notice">
+<div class="lead">
+  <header class="top">
+    <a href="index.html">Kim JongYoun</a>
+    <nav aria-label="사이트"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="courses.html">Courses</a><a href="index.html#contact">Contact</a></nav>
+  </header>
+  <h1 class="t-notice">공지 알리미</h1>
+  <div class="lead-text">
+    <p>AICOSS, 소중사업단 공지와 링커리어 공모전을 매번 하나씩 들어가 확인하는 일이 번거로워서 만들었습니다. 게시판 주소를 한 번 등록해 두면 한 시간마다 새 글을 확인하고, 새 글이 보이면 텔레그램으로 바로 보내고 저녁에는 카카오톡 나와의 채팅에 하루 요약을 남깁니다.</p>
+    <dl>
+      <div><dt>과정</dt><dd>개인 프로젝트, 2026년 12월</dd></div>
+      <div><dt>역할</dt><dd>기획, 개발, 배포 모두 혼자</dd></div>
+      <div><dt>기술</dt><dd>React, TypeScript, Tailwind, Supabase(Edge Functions, PostgreSQL), GitHub Actions</dd></div>
+      <div><dt>알림</dt><dd>Telegram Bot API, 카카오톡 메시지 API(나에게 보내기)</dd></div>
+    </dl>
+  </div>
+</div>
+
+<main>
+<figure class="film shot">
+  <img src="assets/media/notice-all.webp" width="2000" height="1250" alt="왼쪽 목차에 등록한 사이트 네 곳이 있고, 오른쪽에 안 읽은 글 수와 모든 사이트에서 모은 글 목록이 보이는 화면">
+  <figcaption>전체 새 글 화면. 등록한 네 곳에서 모은 글을 한 목록에서 보고, 링커리어 글에는 주최 기관과 마감일이 함께 나옵니다.</figcaption>
+</figure>
+
+<section class="row">
+  <h2>사이트를 열지 않아도 휴대폰에서 바로 봅니다</h2>
+  <div>
+    <p>웹 화면에 글을 모아도 결국 그 화면을 열어야 하면 게시판을 돌아다니던 때와 크게 다르지 않습니다. 그래서 알림은 이미 매일 쓰는 메신저로 받기로 했습니다. 앱을 따로 깔 필요가 없고, 알림을 누르면 바로 원문 게시글로 넘어갑니다.</p>
+    <ul class="perks">
+      <li><b>텔레그램, 바로 알림</b><span>새 글이 보이면 그 시각 확인에서 바로 보냅니다. 휴대폰 알림이 울리니 수업 중에도 제목만 보고 중요한 공지인지 알 수 있고, 제목을 누르면 원문이 열립니다.</span></li>
+      <li><b>카카오톡 나에게 보내기, 하루 요약</b><span>매일 저녁 8시 이후 첫 확인 때 그날 새 글을 한 통으로 묶어 나와의 채팅에 남깁니다. 낮에 넘긴 알림을 저녁에 한 번에 다시 볼 수 있고, 대화방에 기록이 쌓여 지난 공지를 찾기도 쉽습니다.</span></li>
+    </ul>
+    <p>처음에는 카카오톡 하나로 받으려 했는데, 나에게 보내기는 메모용이라 휴대폰 알림이 울리지 않았습니다. 그래서 바로 알아야 하는 것은 텔레그램, 모아 보는 것은 카카오톡으로 역할을 나눴습니다.</p>
+  </div>
+</section>
+
+<section class="course">
+  <h2>실제로 받는 메시지 모양</h2>
+  <div class="msgs">
+    <figure class="msg tg">
+      <p class="msg-bar"><b>공지 알리미 봇</b><span>텔레그램</span></p>
+      <div class="bubble">
+        <p><b>링커리어 공모전</b> 새 글 3개</p>
+        <p>• <u>NEXT PRODUCT : 피지컬 AI 메이커톤</u> <i>makeitall · ~1/10</i></p>
+        <p>• <u>[참가자 모집] CAU AI 창업 해커톤</u> <i>(주)스타트런 · ~1/3</i></p>
+        <p>• <u>DEEPX NPU Physical AI Challenge 2027 (Make it Real)</u> <i>(주)딥엑스 · ~1/8</i></p>
+        <p class="gap"><b>AICOSS 공지</b> 새 글 1개</p>
+        <p>• <u>2026년 2학기 교과목 만족도 조사 안내(~27/1/3까지)</u></p>
+      </div>
+      <figcaption>사이트별로 묶어 보냅니다. 밑줄 친 제목이 원문 링크이고, 주최 기관과 마감일을 뒤에 붙입니다.</figcaption>
+    </figure>
+    <figure class="msg kt">
+      <p class="msg-bar"><b>나와의 채팅</b><span>카카오톡</span></p>
+      <div class="bubble">
+        <p>오늘 새 글 4개<br>[링커리어공모] NEXT PRODUCT : 피지컬 AI 메이커톤<br>[링커리어공모] [참가자 모집] CAU AI 창업 해커톤<br>[링커리어공모] DEEPX NPU Physical AI Cha…<br>[AICOSS] 2026년 2학기 교과목 만족도 조사 안내(~…</p>
+        <span class="msg-btn">모아 보기</span>
+      </div>
+      <figcaption>카카오톡 기본 메시지는 200자까지라 제목을 줄여 담고, 넘치는 글은 "외 N개"로 적습니다. 버튼을 누르면 웹 화면이 열립니다.</figcaption>
+    </figure>
+  </div>
+  <p class="note">메시지를 만드는 코드의 형식대로 다시 그린 그림이고, 제목은 실제로 수집한 글입니다.</p>
+</section>
+
+<section class="row">
+  <h2>새 글이 알림이 되기까지</h2>
+  <div>
+    <ol class="steps">
+      <li><strong>사이트 등록</strong><p>게시판 주소를 붙여 넣고 미리 보기로 글 목록이 제대로 읽히는지 확인한 뒤 저장합니다.</p></li>
+      <li><strong>한 시간마다 확인</strong><p>GitHub Actions가 매시 7분에 서버 함수를 불러 등록한 모든 게시판을 읽습니다.</p></li>
+      <li><strong>새 글 고르기</strong><p>저장된 글과 비교해 처음 보는 글만 남기고, 키워드 필터를 정한 사이트는 필터를 거칩니다.</p></li>
+      <li><strong>텔레그램</strong><p>새 글을 사이트별로 묶어 바로 보냅니다.</p></li>
+      <li><strong>카카오톡 요약</strong><p>한국 시각 저녁 8시 이후 첫 확인 때 그날 새 글을 한 통으로 보냅니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="course">
+  <h2>화면</h2>
+  <div class="shots">
+    <figure>
+      <a href="assets/media/notice-sites.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/notice-sites.webp" width="1600" height="1000" alt="게시판 주소 입력칸과 미리 보기 버튼, 등록한 사이트 네 곳의 마지막 확인 시각과 읽은 글 수가 보이는 사이트 관리 화면" loading="lazy"></a>
+      <figcaption>사이트 관리. 사이트마다 마지막 확인 시각, 읽은 글 수, 어떤 규칙으로 읽었는지가 나옵니다.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/media/notice-alerts.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/notice-alerts.webp" width="1600" height="1000" alt="텔레그램과 카카오톡이 모두 연결되어 있고 각각 시험 메시지 버튼이 있는 알림 화면" loading="lazy"></a>
+      <figcaption>알림. 텔레그램과 카카오톡 연결 상태를 보고 시험 메시지를 보낼 수 있습니다.</figcaption>
+    </figure>
+    <figure>
+      <a href="assets/media/notice-linkareer.webp" target="_blank" rel="noopener"><img class="framed" src="assets/media/notice-linkareer.webp" width="1600" height="1000" alt="링커리어 공모전 글 목록에 주최 기관과 빨간 마감일이 함께 보이는 화면" loading="lazy"></a>
+      <figcaption>링커리어는 관심 분야를 골라 받고, 포함하거나 뺄 키워드로 한 번 더 거릅니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row">
+  <h2>만든 것</h2>
+  <dl class="jobs">
+    <div><dt>게시판 읽기</dt><dd>AICOSS, KBoard 게시판(소중사업단), 링커리어, RSS는 전용 규칙으로 읽습니다. 그 밖의 사이트는 모양이 같은 링크 묶음을 찾아 글 목록으로 보고, 근처에서 날짜를 찾아 붙입니다.</dd></div>
+    <div><dt>서버와 DB</dt><dd>사이트 등록, 수집, 알림 전송을 Supabase Edge Function 하나에 담았습니다. DB 구조는 함수가 켜질 때 스스로 만들어서 따로 설정할 것이 없습니다.</dd></div>
+    <div><dt>알림</dt><dd>텔레그램은 한 통에 4,096자까지라 길면 나눠 보내고, 카카오톡은 로그인 토큰이 만료되면 스스로 갱신합니다. 텔레그램 전송에 실패한 글은 보냄 표시를 남기지 않아 다음 확인 때 다시 보냅니다.</dd></div>
+    <div><dt>웹 화면과 배포</dt><dd>왼쪽 목차와 오른쪽 내용으로 나눈 화면을 React로 만들고, GitHub Pages와 Supabase 무료 요금제만으로 돌아가게 배포했습니다.</dd></div>
+  </dl>
+</section>
+
+<section class="cases">
+  <h2>해결한 문제</h2>
+
+  <article class="case">
+    <h3>처음 등록한 게시판은 모든 글이 새 글로 보입니다</h3>
+    <div>
+      <p>처음 읽는 게시판에서는 모든 글이 처음 보는 글이라, 그대로 두면 등록하자마자 수십 개가 한꺼번에 알림으로 나갑니다. 등록할 때 이미 있던 글은 읽은 것으로 저장하고, 그 뒤에 처음 보이는 글만 알리도록 했습니다.</p>
+      <p>키워드 필터를 바꿀 때도 같은 일이 생길 수 있어서, 필터가 바뀌면 이미 모은 글은 보낸 것으로 표시해 예전 글이 새 글처럼 나가지 않게 했습니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>목록을 못 읽어도 "새 글 없음"과 구분되지 않습니다</h3>
+    <div>
+      <p>사이트 구조가 바뀌어 글을 하나도 못 읽으면 새 글이 없는 날과 구분되지 않아서, 알림이 끊긴 것을 늦게 알아챌 수 있습니다. 글이 0개로 읽히면 수집 오류로 기록하고, 세 번 이어서 실패한 순간에 한 번만 텔레그램으로 알리게 했습니다.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <h3>내 PC에서는 되던 저장이 실제 DB에서 깨졌습니다</h3>
+    <div>
+      <p>개발할 때 쓴 PC용 DB에서는 통과했는데, 배포한 Postgres에서는 키워드 목록 같은 JSON 값이 문자열로 한 번 더 감싸져 저장됐습니다. 서버 로그로 원인을 찾아 JSON은 문자열로 넘긴 뒤 DB에서 변환하도록 고치고, 조회 결과의 숫자와 참거짓 값에도 형을 직접 적었습니다.</p>
+    </div>
+  </article>
+</section>
+
+<section class="result">
+  <h2>결과</h2>
+  <div>
+    <ul>
+      <li>AICOSS 공지, 소중사업단 공지, 전남대학교 차세대통신혁신융합대학사업단 공지, 링커리어 공모전 네 곳을 등록해 글 66개를 모으고 있습니다.</li>
+      <li>텔레그램과 카카오톡 나에게 보내기 모두 실제 휴대폰에서 메시지를 받는 것까지 확인했습니다.</li>
+      <li>GitHub Pages, Supabase 무료 요금제, GitHub Actions만 써서 돈이 들지 않습니다.</li>
+    </ul>
+    <p class="learn">제가 매일 겪던 불편을 직접 해결해 본 프로젝트입니다. 기능을 만드는 것보다 알림이 와야 할 때 오고 오지 말아야 할 때 오지 않게 하는 쪽이 더 손이 많이 갔습니다. 지금은 로그인이 필요하거나 자바스크립트로만 목록을 그리는 사이트는 읽지 못해서, 그런 사이트를 다루는 방법이 다음 과제입니다.</p>
+  </div>
+</section>
+</main>
+
+<a class="next pimm" href="pimm.html"><span>다음 프로젝트<b>PIMM</b></span><span>구겨진 바코드를 펴서 읽는 소프트웨어</span></a>
+</body>
+</html>
