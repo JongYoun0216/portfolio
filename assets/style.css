@@ -699,7 +699,8 @@ td.no { color: var(--soft); }
 .apis td.lim { width: 9em; white-space: nowrap; font-weight: 700; color: var(--main); }
 .apis td b { display: block; font-size: 17px; }
 .apis code { display: block; margin-top: 4px; font: 13.5px/1.5 ui-monospace, Consolas, monospace; color: #575c63; word-break: break-all; }
-.apis small { font-weight: 400; color: #575c63; }
+.apis small { display: block; font-size: 13px; font-weight: 400; color: #575c63; }
+.apis tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
 .detail a { display: block; max-width: 860px; margin: 0 auto; }
 .detail img { width: 100%; border-radius: var(--r); corner-shape: squircle; }
 .detail figcaption { max-width: 860px; margin: 12px auto 0; }
@@ -709,8 +710,9 @@ td.no { color: var(--soft); }
   .apis td { display: block; width: auto !important; padding: 2px 0; border: 0; white-space: normal !important; }
   .apis td.lim { margin-top: 6px; font-size: 14.5px; }
   .apis td.lim::before { content: "하루 한도 "; font-weight: 400; color: #575c63; }
-  .apis td.lim br { display: none; }
-  .apis td.lim small::before { content: " "; }
+  .apis td.lim small { display: inline; margin-left: 6px; }
+  .apis tbody tr:last-child td { border-bottom: 0; }
+  .apis tbody tr:last-child { border-bottom: 2px solid var(--ink); }
 }
 
 /* 프로젝트 페이지 가독성: 글씨와 사진을 줄이고 내용 폭을 1160px 안으로 (WeMeet에서 먼저 맞춘 값) */

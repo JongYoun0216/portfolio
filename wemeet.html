@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=67">
+<link rel="stylesheet" href="assets/style.css?v=68">
 </head>
 <body class="wemeet">
 <div class="lead">
@@ -56,13 +56,13 @@
     <thead><tr><th>API</th><th>쓰는 곳</th><th>하루 한도</th></tr></thead>
     <tbody>
       <tr><td><b>카카오맵 JavaScript SDK</b></td><td>지도, 사람과 가게 표시, 사람별 경로 선</td><td class="lim">300,000건</td></tr>
-      <tr><td><b>카카오 로컬, 장소 검색</b><code>/v2/local/search/category · keyword</code></td><td>기준점 주변 가게 찾기. 카페, 식당은 업종 코드로 찾고, 술집, 패스트푸드, 노래방, PC방은 키워드로 찾은 뒤 분류 이름으로 거릅니다.</td><td class="lim" rowspan="2">100,000건</td></tr>
-      <tr><td><b>카카오 로컬, 주소 변환</b><code>/v2/local/search/address · geo/coord2address</code></td><td>출발 위치 검색 후보, 지도에서 누른 곳의 주소</td></tr>
+      <tr><td><b>카카오 로컬, 장소 검색</b><code>/v2/local/search/category · keyword</code></td><td>기준점 주변 가게 찾기. 카페, 식당은 업종 코드로 찾고, 술집, 패스트푸드, 노래방, PC방은 키워드로 찾은 뒤 분류 이름으로 거릅니다.</td><td class="lim">100,000건</td></tr>
+      <tr><td><b>카카오 로컬, 주소 변환</b><code>/v2/local/search/address · geo/coord2address</code></td><td>출발 위치 검색 후보, 지도에서 누른 곳의 주소</td><td class="lim">100,000건<small>장소 검색과 합산</small></td></tr>
       <tr><td><b>카카오 도보 길찾기</b><code>/v2/routing/walk</code></td><td>도보 시간과 경로. 넓은 길 우선보다 짧게 나오는 최단 경로로 묻습니다.</td><td class="lim">1,000건</td></tr>
       <tr><td><b>카카오 대중교통 길찾기</b><code>/v2/routing/publictraffic</code></td><td>버스 노선과 정류장, 걷는 구간, 요금</td><td class="lim">1,000건</td></tr>
       <tr><td><b>카카오모빌리티 자동차 길찾기</b><code>/v1/directions</code></td><td>자동차 시간과 경로</td><td class="lim">10,000건</td></tr>
-      <tr><td><b>TAGO 버스정류소정보</b><code>getSttnNoList · getCrdntPrxmtSttnList</code></td><td>카카오 경로의 타는 정류장 좌표로 공공데이터의 정류소 번호 찾기</td><td class="lim" rowspan="2">1,000건<br><small>서버 기준</small></td></tr>
-      <tr><td><b>TAGO 버스도착정보</b><code>getSttnAcctoArvlPrearngeInfoList</code></td><td>타는 정류장에 곧 오는 버스와 남은 시간</td></tr>
+      <tr><td><b>TAGO 버스정류소정보</b><code>getSttnNoList · getCrdntPrxmtSttnList</code></td><td>카카오 경로의 타는 정류장 좌표로 공공데이터의 정류소 번호 찾기</td><td class="lim">1,000건<small>서버 기준</small></td></tr>
+      <tr><td><b>TAGO 버스도착정보</b><code>getSttnAcctoArvlPrearngeInfoList</code></td><td>타는 정류장에 곧 오는 버스와 남은 시간</td><td class="lim">1,000건<small>정류소정보와 합산</small></td></tr>
     </tbody>
   </table>
   <p class="note">하루 한도는 무료로 쓸 수 있는 양에 맞춰 서버가 막는 기준입니다. TAGO는 실제 계정 한도를 확인하지 못해 서버에서 1,000건으로 정했습니다.</p>
