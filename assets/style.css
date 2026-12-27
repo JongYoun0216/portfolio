@@ -714,32 +714,32 @@ td.no { color: var(--soft); }
 }
 
 /* 프로젝트 페이지 가독성: 글씨와 사진을 줄이고 내용 폭을 1160px 안으로 (WeMeet에서 먼저 맞춘 값) */
-body:is(.wemeet, .notice) main, body:is(.wemeet, .notice) .lead-text, body:is(.wemeet, .notice) .lead h1, body:is(.wemeet, .notice) .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
-body:is(.wemeet, .notice) { font-size: 16px; line-height: 1.75; }
-body:is(.wemeet, .notice) h2 { font-size: clamp(24px, 2.3vw, 32px); }
-body:is(.wemeet, .notice) h3 { font-size: clamp(18px, 1.5vw, 21px); }
-body:is(.wemeet, .notice) .lead { padding-bottom: clamp(90px, 11vw, 170px); }
-body:is(.wemeet, .notice) .lead h1 { font-size: clamp(56px, 9vw, 136px); }
-body:is(.wemeet, .notice) .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
-body:is(.wemeet, .notice) .lead dl div { font-size: 15px; }
-body:is(.wemeet, .notice) .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
-body:is(.wemeet, .notice) .row, body:is(.wemeet, .notice) .result { padding-top: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice) .course, body:is(.wemeet, .notice) .cases { margin-top: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice) .cases { padding-block: clamp(40px, 5vw, 72px); }
-body:is(.wemeet, .notice) .result { padding-bottom: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice) .course h2 { margin-bottom: 18px; }
-body:is(.wemeet, .notice) .row h2 { max-width: 11em; }
-body:is(.wemeet, .notice) .steps { margin-top: 20px; }
-body:is(.wemeet, .notice) .steps li { padding: 10px 0; }
-body:is(.wemeet, .notice) .steps li::before { font-size: 22px; }
-body:is(.wemeet, .notice) .jobs dt, body:is(.wemeet, .notice) .perks b { font-size: 17px; }
-body:is(.wemeet, .notice) .jobs div + div { margin-top: 18px; }
-body:is(.wemeet, .notice) .perks { margin: 18px 0; }
-body:is(.wemeet, .notice) .perks li { padding: 13px 0; }
-body:is(.wemeet, .notice) .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
-body:is(.wemeet, .notice) .result ul:not(.bars) li { padding: 10px 0; }
-body:is(.wemeet, .notice) .next b { font-size: clamp(28px, 3.4vw, 48px); }
-body:is(.wemeet, .notice) figcaption, body:is(.wemeet, .notice) .note { font-size: 14px; }
+body:is(.wemeet, .notice, .thu) main, body:is(.wemeet, .notice, .thu) .lead-text, body:is(.wemeet, .notice, .thu) .lead h1, body:is(.wemeet, .notice, .thu) .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
+body:is(.wemeet, .notice, .thu) { font-size: 16px; line-height: 1.75; }
+body:is(.wemeet, .notice, .thu) h2 { font-size: clamp(24px, 2.3vw, 32px); }
+body:is(.wemeet, .notice, .thu) h3 { font-size: clamp(18px, 1.5vw, 21px); }
+body:is(.wemeet, .notice, .thu) .lead { padding-bottom: clamp(90px, 11vw, 170px); }
+body:is(.wemeet, .notice, .thu) .lead h1 { font-size: clamp(56px, 9vw, 136px); }
+body:is(.wemeet, .notice, .thu) .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
+body:is(.wemeet, .notice, .thu) .lead dl div { font-size: 15px; }
+body:is(.wemeet, .notice, .thu) .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
+body:is(.wemeet, .notice, .thu) .row, body:is(.wemeet, .notice, .thu) .result { padding-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu) .course, body:is(.wemeet, .notice, .thu) .cases { margin-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu) .cases { padding-block: clamp(40px, 5vw, 72px); }
+body:is(.wemeet, .notice, .thu) .result { padding-bottom: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu) .course h2 { margin-bottom: 18px; }
+body:is(.wemeet, .notice, .thu) .row h2 { max-width: 11em; }
+body:is(.wemeet, .notice, .thu) .steps { margin-top: 20px; }
+body:is(.wemeet, .notice, .thu) .steps li { padding: 10px 0; }
+body:is(.wemeet, .notice, .thu) .steps li::before { font-size: 22px; }
+body:is(.wemeet, .notice, .thu) .jobs dt, body:is(.wemeet, .notice, .thu) .perks b { font-size: 17px; }
+body:is(.wemeet, .notice, .thu) .jobs div + div { margin-top: 18px; }
+body:is(.wemeet, .notice, .thu) .perks { margin: 18px 0; }
+body:is(.wemeet, .notice, .thu) .perks li { padding: 13px 0; }
+body:is(.wemeet, .notice, .thu) .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
+body:is(.wemeet, .notice, .thu) .result ul:not(.bars) li { padding: 10px 0; }
+body:is(.wemeet, .notice, .thu) .next b { font-size: clamp(28px, 3.4vw, 48px); }
+body:is(.wemeet, .notice, .thu) figcaption, body:is(.wemeet, .notice, .thu) .note { font-size: 14px; }
 .wemeet .apis { font-size: 14.5px; }
 .wemeet .apis td { padding: 11px 14px 11px 0; }
 .wemeet .apis td b { font-size: 15.5px; }
