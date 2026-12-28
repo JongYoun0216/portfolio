@@ -552,9 +552,9 @@ td.no { color: var(--soft); }
 .course-list .tags { margin: 0; }
 .course-row:hover b, .pinned .course-row b { color: var(--accent); }
 .course-row:focus-visible { outline-offset: -3px; }
-.course-desc { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% - 4px); padding: 16px 20px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 0 18px 36px -18px rgba(21, 23, 26, .35); font-size: 16px; line-height: 1.7; color: #3a3f47; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; pointer-events: none; }
+.course-desc { position: absolute; z-index: 5; left: 0; right: 0; top: auto; margin-top: -4px; /* top을 비워 두면 과목 이름 바로 밑(제자리)에 뜬다. 옆 칸이 펼쳐져 줄이 길어져도 따라 내려가지 않게 */ padding: 16px 20px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 0 18px 36px -18px rgba(21, 23, 26, .35); font-size: 16px; line-height: 1.7; color: #3a3f47; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility 0s .18s; pointer-events: none; }
 .has-desc:not(.pinned):hover .course-desc, .has-desc:not(.pinned):has(.course-row:focus-visible) .course-desc { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .18s; }
-.pinned .course-desc { position: static; max-width: none; padding: 0 0 18px; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+.pinned .course-desc { position: static; margin-top: 0; max-width: none; padding: 0 0 18px; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; transition: none; }
 .term.gap p { max-width: none; padding-top: 15px; border-top: 1.5px solid var(--line); color: var(--soft); }
 
 .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; background: var(--main); color: var(--on-main); padding: clamp(36px, 5vw, 72px) var(--gutter); text-decoration: none; }
