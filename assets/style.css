@@ -17,6 +17,7 @@
 .thu   { --main: #16357f; --on-main: #fff; }
 .notice { --main: #2aabee; --on-main: #15171a; --mark: #1677b3; }
 .wemeet { --main: #1c3fd1; --on-main: #fff; }
+.weno { --main: #15171a; --on-main: #fff; --mark: #1c3fd1; }
 .courses { --main: #1c3fd1; --on-main: #fff; }
 
 @view-transition { navigation: auto; }
@@ -165,8 +166,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 .work:hover, .work:focus-visible { background: var(--main); color: var(--on-main); }
 .work:focus-visible { outline-offset: -6px; outline-color: var(--on-main); }
 .work h4 { margin: 0; font: 800 clamp(64px, 9.4vw, 150px)/0.92 var(--display); letter-spacing: -0.01em; }
-.hoguk.work h4, .hoguk .lead h1, .thu.work h4, .thu .lead h1, .notice.work h4, .notice .lead h1, .wemeet.work h4, .wemeet .lead h1 { font-family: var(--text); font-weight: 700; letter-spacing: -0.06em; }
-.hoguk.work h4, .thu.work h4, .notice.work h4, .wemeet.work h4 { margin: 0; font-size: clamp(50px, 6.6vw, 106px); line-height: 1.06; white-space: nowrap; }
+.hoguk.work h4, .hoguk .lead h1, .thu.work h4, .thu .lead h1, .notice.work h4, .notice .lead h1, .wemeet.work h4, .wemeet .lead h1, .weno.work h4, .weno .lead h1 { font-family: var(--text); font-weight: 700; letter-spacing: -0.06em; }
+.hoguk.work h4, .thu.work h4, .notice.work h4, .wemeet.work h4, .weno.work h4 { margin: 0; font-size: clamp(50px, 6.6vw, 106px); line-height: 1.06; white-space: nowrap; }
 .work p { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; font-weight: 500; }
 .work ul { margin-top: 14px; font-size: 16px; line-height: 1.7; }
 .work .go { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
@@ -178,6 +179,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .t-thu { view-transition-name: thu; }
 .t-notice { view-transition-name: notice; }
 .t-wemeet { view-transition-name: wemeet; }
+.t-weno { view-transition-name: weno; }
 
 /* ---------- PIMM의 구겨지는 바코드 ---------- */
 .try { padding-top: clamp(52px, 7vw, 104px); }
@@ -246,7 +248,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 /* ---------- 프로젝트 상세 ---------- */
 .lead { background: var(--main); color: var(--on-main); padding-bottom: clamp(110px, 17vw, 270px); }
 .lead h1 { font: 800 clamp(84px, 17vw, 270px)/0.86 var(--display); padding: clamp(18px, 3vw, 44px) var(--gutter) 0; letter-spacing: -0.015em; }
-.hoguk .lead h1, .thu .lead h1, .notice .lead h1, .wemeet .lead h1 { font-size: clamp(66px, 14vw, 220px); line-height: 1; }
+.hoguk .lead h1, .thu .lead h1, .notice .lead h1, .wemeet .lead h1, .weno .lead h1 { font-size: clamp(66px, 14vw, 220px); line-height: 1; }
 .lead-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(32px, 7vw, 110px); padding: clamp(22px, 3vw, 42px) var(--gutter) 0; }
 .lead-text > p { font-size: clamp(19px, 1.75vw, 24px); line-height: 1.65; font-weight: 500; letter-spacing: -0.01em; }
 .lead dl div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 16px; padding: 7px 0; font-size: 16px; line-height: 1.6; }
@@ -272,6 +274,7 @@ figcaption, .note { font-size: 15px; line-height: 1.65; color: var(--soft); marg
 .thu .cases { background: #e3eafb; }
 .notice .cases { background: #e3f4fd; }
 .wemeet .cases { background: #e6ebfb; }
+.weno .cases { background: #eceef2; }
 
 /* ---------- 공지 알리미 ---------- */
 .shot img { width: 100%; border: 1px solid var(--line); background: #fff; }
@@ -716,36 +719,86 @@ td.no { color: var(--soft); }
 }
 
 /* 프로젝트 페이지 가독성: 글씨와 사진을 줄이고 내용 폭을 1160px 안으로 (WeMeet에서 먼저 맞춘 값) */
-body:is(.wemeet, .notice, .thu) main, body:is(.wemeet, .notice, .thu) .lead-text, body:is(.wemeet, .notice, .thu) .lead h1, body:is(.wemeet, .notice, .thu) .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
-body:is(.wemeet, .notice, .thu) { font-size: 16px; line-height: 1.75; }
-body:is(.wemeet, .notice, .thu) h2 { font-size: clamp(24px, 2.3vw, 32px); }
-body:is(.wemeet, .notice, .thu) h3 { font-size: clamp(18px, 1.5vw, 21px); }
-body:is(.wemeet, .notice, .thu) .lead { padding-bottom: clamp(90px, 11vw, 170px); }
-body:is(.wemeet, .notice, .thu) .lead h1 { font-size: clamp(56px, 9vw, 136px); }
-body:is(.wemeet, .notice, .thu) .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
-body:is(.wemeet, .notice, .thu) .lead dl div { font-size: 15px; }
-body:is(.wemeet, .notice, .thu) .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
-body:is(.wemeet, .notice, .thu) .row, body:is(.wemeet, .notice, .thu) .result { padding-top: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice, .thu) .course, body:is(.wemeet, .notice, .thu) .cases { margin-top: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice, .thu) .cases { padding-block: clamp(40px, 5vw, 72px); }
-body:is(.wemeet, .notice, .thu) .result { padding-bottom: clamp(44px, 5vw, 76px); }
-body:is(.wemeet, .notice, .thu) .course h2 { margin-bottom: 18px; }
-body:is(.wemeet, .notice, .thu) .row h2 { max-width: 11em; }
-body:is(.wemeet, .notice, .thu) .steps { margin-top: 20px; }
-body:is(.wemeet, .notice, .thu) .steps li { padding: 10px 0; }
-body:is(.wemeet, .notice, .thu) .steps li::before { font-size: 22px; }
-body:is(.wemeet, .notice, .thu) .jobs dt, body:is(.wemeet, .notice, .thu) .perks b { font-size: 17px; }
-body:is(.wemeet, .notice, .thu) .jobs div + div { margin-top: 18px; }
-body:is(.wemeet, .notice, .thu) .perks { margin: 18px 0; }
-body:is(.wemeet, .notice, .thu) .perks li { padding: 13px 0; }
-body:is(.wemeet, .notice, .thu) .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
-body:is(.wemeet, .notice, .thu) .result ul:not(.bars) li { padding: 10px 0; }
-body:is(.wemeet, .notice, .thu) .next b { font-size: clamp(28px, 3.4vw, 48px); }
-body:is(.wemeet, .notice, .thu) figcaption, body:is(.wemeet, .notice, .thu) .note { font-size: 14px; }
-.wemeet .apis { font-size: 14.5px; }
-.wemeet .apis td { padding: 11px 14px 11px 0; }
-.wemeet .apis td b { font-size: 15.5px; }
-.wemeet .apis code { font-size: 12.5px; }
-.wemeet .detail a, .wemeet .detail figcaption { max-width: 640px; }
-.wemeet .shots { gap: 24px clamp(16px, 2vw, 28px); }
-.wemeet .film video { aspect-ratio: 16 / 10; background: #eef1f6; }
+body:is(.wemeet, .notice, .thu, .weno) main, body:is(.wemeet, .notice, .thu, .weno) .lead-text, body:is(.wemeet, .notice, .thu, .weno) .lead h1, body:is(.wemeet, .notice, .thu, .weno) .next { --gutter: max(5vw, 18px, calc((100vw - 1160px) / 2)); }
+body:is(.wemeet, .notice, .thu, .weno) { font-size: 16px; line-height: 1.75; }
+body:is(.wemeet, .notice, .thu, .weno) h2 { font-size: clamp(24px, 2.3vw, 32px); }
+body:is(.wemeet, .notice, .thu, .weno) h3 { font-size: clamp(18px, 1.5vw, 21px); }
+body:is(.wemeet, .notice, .thu, .weno) .lead { padding-bottom: clamp(90px, 11vw, 170px); }
+body:is(.wemeet, .notice, .thu, .weno) .lead h1 { font-size: clamp(56px, 9vw, 136px); }
+body:is(.wemeet, .notice, .thu, .weno) .lead-text > p { font-size: clamp(17px, 1.3vw, 19px); }
+body:is(.wemeet, .notice, .thu, .weno) .lead dl div { font-size: 15px; }
+body:is(.wemeet, .notice, .thu, .weno) .film { margin-top: calc(-1 * clamp(64px, 8.5vw, 130px)); }
+body:is(.wemeet, .notice, .thu, .weno) .row, body:is(.wemeet, .notice, .thu, .weno) .result { padding-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu, .weno) .course, body:is(.wemeet, .notice, .thu, .weno) .cases { margin-top: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu, .weno) .cases { padding-block: clamp(40px, 5vw, 72px); }
+body:is(.wemeet, .notice, .thu, .weno) .result { padding-bottom: clamp(44px, 5vw, 76px); }
+body:is(.wemeet, .notice, .thu, .weno) .course h2 { margin-bottom: 18px; }
+body:is(.wemeet, .notice, .thu, .weno) .row h2 { max-width: 11em; }
+body:is(.wemeet, .notice, .thu, .weno) .steps { margin-top: 20px; }
+body:is(.wemeet, .notice, .thu, .weno) .steps li { padding: 10px 0; }
+body:is(.wemeet, .notice, .thu, .weno) .steps li::before { font-size: 22px; }
+body:is(.wemeet, .notice, .thu, .weno) .jobs dt, body:is(.wemeet, .notice, .thu, .weno) .perks b { font-size: 17px; }
+body:is(.wemeet, .notice, .thu, .weno) .jobs div + div { margin-top: 18px; }
+body:is(.wemeet, .notice, .thu, .weno) .perks { margin: 18px 0; }
+body:is(.wemeet, .notice, .thu, .weno) .perks li { padding: 13px 0; }
+body:is(.wemeet, .notice, .thu, .weno) .case { padding-top: clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
+body:is(.wemeet, .notice, .thu, .weno) .result ul:not(.bars) li { padding: 10px 0; }
+body:is(.wemeet, .notice, .thu, .weno) .next b { font-size: clamp(28px, 3.4vw, 48px); }
+body:is(.wemeet, .notice, .thu, .weno) figcaption, body:is(.wemeet, .notice, .thu, .weno) .note { font-size: 14px; }
+.wemeet .apis, .weno .apis { font-size: 14.5px; }
+.wemeet .apis td, .weno .apis td { padding: 11px 14px 11px 0; }
+.wemeet .apis td b, .weno .apis td b { font-size: 15.5px; }
+.wemeet .apis code, .weno .apis code { font-size: 12.5px; }
+.wemeet .detail a, .wemeet .detail figcaption, .weno .detail a, .weno .detail figcaption { max-width: 640px; }
+.wemeet .shots, .weno .shots { gap: 24px clamp(16px, 2vw, 28px); }
+.wemeet .film video, .weno .film video { aspect-ratio: 16 / 10; background: #eef1f6; }
+/* WENO: 구조 그림과 지시문 */
+.weno .lead h1 { letter-spacing: -0.02em; }
+.weno .wide { max-width: 46em; }
+.weno .course code, .weno .note code { font: 0.9em/1.5 ui-monospace, Consolas, monospace; background: #eef0f3; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+.arch { display: grid; grid-template-columns: minmax(0, 1fr) 9.5em minmax(0, 1.15fr) 9.5em minmax(0, 1fr); gap: 14px 0; margin: 26px 0 30px; }
+.arch-box { padding: 16px 18px 18px; border: 1.5px solid var(--ink); border-radius: var(--r); corner-shape: squircle; background: #fff; }
+.arch-box.core { background: var(--main); color: var(--on-main); }
+.arch-box small { display: block; font-size: 13px; font-weight: 500; color: var(--soft); }
+.arch-box.core small, .arch-box.core span { color: #c3c7ce; }
+.arch-box b { display: block; font-size: 19px; line-height: 1.4; }
+.arch-box span { display: block; font-size: 13.5px; line-height: 1.55; color: var(--soft); }
+.arch-box ul { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.7; }
+.arch-box.core ul { border-top-color: #4a4f57; }
+.arch-link { display: grid; align-content: center; gap: 22px; padding: 0 10px; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--soft); }
+.arch-link i { display: block; font-style: normal; padding-bottom: 7px; background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1.5px no-repeat; position: relative; }
+.arch-link i::after { content: ""; position: absolute; bottom: -3.5px; width: 8px; height: 8px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+.arch-link i:first-child::after { right: 0; transform: rotate(45deg); }
+.arch-link i:last-child::after { left: 0; transform: rotate(-135deg); }
+.arch-store { grid-column: 3; position: relative; margin-top: 14px; padding: 12px 18px; border: 1.5px dashed var(--ink); border-radius: var(--r); font-size: 14px; line-height: 1.55; }
+.arch-store::before { content: ""; position: absolute; left: 50%; top: -29px; height: 28px; border-left: 1.5px solid var(--ink); }
+.arch-store b { display: block; font-size: 15.5px; }
+.arch-store span { color: var(--soft); }
+.apis.mods td:first-child { width: 12.5em; }
+.apis.mods td b { font-family: ui-monospace, Consolas, monospace; font-size: 14.5px; }
+.apis.mods td.lim { width: 7em; color: var(--ink); font-weight: 500; }
+.apis.rules td:first-child { width: 46%; padding-right: 28px; }
+.wire { margin: 22px 0 0; padding: 16px 20px; border: 1.5px solid var(--ink); border-radius: var(--r); font: 13.5px/1.8 ui-monospace, Consolas, monospace; white-space: pre; overflow-x: auto; }
+.plabel { margin: 38px 0 12px; }
+.prompt { margin: 0; padding: 18px 22px; background: #f3f4f6; border-left: 4px solid var(--mark); font: 14.5px/1.8 var(--text); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.prompts .note { max-width: 52em; }
+.more { margin-top: 12px; border-top: 1px solid var(--line); }
+.more:last-of-type { border-bottom: 1px solid var(--line); }
+.plabel + .apis + .more { margin-top: 30px; }
+.more summary { padding: 13px 0; font-weight: 700; cursor: pointer; }
+.more summary:hover { color: var(--accent); }
+.more[open] { padding-bottom: 18px; }
+@media (max-width: 820px) {
+  .arch { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .arch-link { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; }
+  .arch-link i { padding: 0; background: none; }
+  .arch-link i::after { display: none; }
+  .arch-link i:first-child::before { content: "↓ "; }
+  .arch-link i:last-child::before { content: "↑ "; }
+  .arch-store { grid-column: auto; margin-top: 28px; }
+  .weno .apis td { padding: 2px 0; }
+  .weno .apis.rules td + td { margin-top: 6px; color: var(--soft); }
+  .apis.mods td.lim::before { content: "Claude 호출 "; }
+  .wire { font-size: 12px; }
+  .prompt { padding: 14px 16px; font-size: 14px; }
+}
