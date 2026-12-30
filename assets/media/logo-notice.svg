@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#1c3fd1"/>
-  <path fill="#fff" d="M16 6.5a6.2 6.2 0 0 0-6.2 6.2v3.9l-1.9 3.5a.9.9 0 0 0 .8 1.4h14.6a.9.9 0 0 0 .8-1.4l-1.9-3.5v-3.9A6.2 6.2 0 0 0 16 6.5z"/>
-  <path fill="#fff" d="M13.2 23.3a2.8 2.8 0 0 0 5.6 0z"/>
-  <circle cx="23.5" cy="8.5" r="3.6" fill="#ff5a4d" stroke="#1c3fd1" stroke-width="1.6"/>
+<!-- 탭 아이콘용 작은 크기 판: 밝은 탭과 어두운 탭 모두에서 보이도록 파란 바탕에 흰 그림을 올리고, 글 줄은 굵은 한 줄로 줄였다. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#2a50ea"/>
+  <g fill="#fff" transform="translate(32 32) scale(0.9) translate(-32 -33.6)">
+    <path fill-rule="evenodd" d="M18 13A5 5 0 0 1 23 8H36V15A3 3 0 0 0 39 18H46V30C46 38 48 43 54 47H10C16 43 18 38 18 30ZM25 26.5H39A2.75 2.75 0 0 1 39 32H25A2.75 2.75 0 0 1 25 26.5Z"/>
+    <path opacity="0.55" d="M36 8L46 18H39A3 3 0 0 1 36 15Z"/>
+    <circle cx="32" cy="54.5" r="5.2"/>
+  </g>
 </svg>
